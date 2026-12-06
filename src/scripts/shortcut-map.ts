@@ -45,7 +45,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
 
 type ModifierState = Pick<KeyboardEvent, "code" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey">;
 
-export function matchesCombo(event: ModifierState, combo: KeyCombo): boolean {
+function matchesCombo(event: ModifierState, combo: KeyCombo): boolean {
     if (event.code !== combo.code) return false;
     if (event.shiftKey !== Boolean(combo.shift)) return false;
     if (combo.mod) return (event.ctrlKey || event.metaKey) && !event.altKey;

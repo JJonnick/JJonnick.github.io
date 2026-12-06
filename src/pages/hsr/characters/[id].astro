@@ -8,7 +8,6 @@ import RowData from "@/components/RowData.astro";
 import { Star } from "@lucide/astro";
 import { hsr } from "@/games";
 import { toCharacterDetail } from "@/games/hsr/detail";
-import { getHsrLocale } from "@/games/hsr/i18n";
 import { getCharacterNeighbors } from "@/services/character-list";
 import { loadDataset } from "@/services/dataset-loader";
 import type { CharacterNeighbors } from "@/services/character-list";
@@ -28,7 +27,7 @@ export function getStaticPaths() {
     }));
 }
 
-const detail = toCharacterDetail(Astro.props.char, getHsrLocale());
+const detail = toCharacterDetail(Astro.props.char);
 const { lightCone, memosprite, labels } = detail;
 ---
 

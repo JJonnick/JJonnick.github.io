@@ -1,14 +1,6 @@
 import { type ElementVisual, elementBadgeBg, type Game } from "@/games/game";
 
-export const GENSHIN_ELEMENTS = [
-    "anemo",
-    "geo",
-    "electro",
-    "dendro",
-    "hydro",
-    "pyro",
-    "cryo",
-] as const;
+const GENSHIN_ELEMENTS = ["anemo", "geo", "electro", "dendro", "hydro", "pyro", "cryo"] as const;
 
 export type GenshinElement = (typeof GENSHIN_ELEMENTS)[number];
 

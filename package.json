@@ -10,7 +10,6 @@
     },
     "scripts": {
         "dev": "astro dev",
-        "start": "astro dev",
         "test": "node --test src/**/*.test.ts",
         "check": "astro check",
         "validate:data": "node scripts/validate-data.ts",

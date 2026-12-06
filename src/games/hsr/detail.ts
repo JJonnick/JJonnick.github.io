@@ -1,12 +1,6 @@
 import type { HsrCharacter } from "../../schemas/datasets.ts";
 import { normalizeElement } from "../../services/character-list.ts";
-import {
-    HSR_ELEMENT_LABELS,
-    HSR_LABELS,
-    HSR_PATH_LABELS,
-    type HsrLabels,
-    type HsrLocale,
-} from "./i18n.ts";
+import { HSR_ELEMENT_LABELS, HSR_LABELS, HSR_PATH_LABELS, type HsrLabels } from "./i18n.ts";
 
 const FALLBACK_ICON = "/fallbacks/icon.svg";
 
@@ -36,9 +30,9 @@ function capitalize(value: string): string {
 }
 
 /** Ready-to-render values for an HSR Character detail page. */
-export function toCharacterDetail(char: HsrCharacter, locale: HsrLocale): HsrCharacterDetail {
-    const labels = HSR_LABELS[locale];
-    const formatter = new Intl.NumberFormat(locale === "en" ? "en-US" : "es-ES");
+export function toCharacterDetail(char: HsrCharacter): HsrCharacterDetail {
+    const labels = HSR_LABELS;
+    const formatter = new Intl.NumberFormat("es-ES");
     const element = normalizeElement(char.element);
     const equip = char.equip;
     const lightConeLevel = equip?.level ?? 0;
@@ -49,11 +43,11 @@ export function toCharacterDetail(char: HsrCharacter, locale: HsrLocale): HsrCha
         name: char.name.trim() || labels.unknownCharacter,
         icon: char.icon || FALLBACK_ICON,
         element:
-            (HSR_ELEMENT_LABELS[locale] as Record<string, string>)[element] ??
+            (HSR_ELEMENT_LABELS as Record<string, string>)[element] ??
             (capitalize(element) || labels.unknownElement),
         path:
             typeof char.path === "number"
-                ? (HSR_PATH_LABELS[locale][char.path] ?? `${labels.pathPrefix} ${char.path}`)
+                ? (HSR_PATH_LABELS[char.path] ?? `${labels.pathPrefix} ${char.path}`)
                 : char.path?.trim() || labels.unknownPath,
         rarity: Math.min(5, Math.max(1, char.rarity || 1)),
         levelText: formatter.format(char.level ?? 0),

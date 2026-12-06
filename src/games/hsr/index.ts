@@ -6,9 +6,9 @@ import hsrPhysical from "@assets/elements/hsr/physical.png";
 import hsrQuantum from "@assets/elements/hsr/quantum.png";
 import hsrWind from "@assets/elements/hsr/wind.png";
 import { type ElementVisual, elementBadgeBg, type Game } from "@/games/game";
-import { getHsrLocale, HSR_ELEMENT_LABELS } from "@/games/hsr/i18n";
+import { HSR_ELEMENT_LABELS } from "@/games/hsr/i18n";
 
-export const HSR_ELEMENTS = [
+const HSR_ELEMENTS = [
     "fire",
     "ice",
     "wind",
@@ -37,7 +37,7 @@ export const hsr: Game = {
     homePath: "/hsr",
     charactersPath: "/hsr/characters",
     elements: HSR_ELEMENTS,
-    elementLabels: HSR_ELEMENT_LABELS[getHsrLocale()],
+    elementLabels: HSR_ELEMENT_LABELS,
     elementVisuals: ELEMENT_VISUALS,
     portrait: {
         width: 120,
