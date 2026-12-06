@@ -16,19 +16,15 @@ const character = {
 };
 
 test("localises element, path and numbers", () => {
-    const es = toCharacterDetail(character, "es");
-    const en = toCharacterDetail(character, "en");
+    const detail = toCharacterDetail(character);
 
-    assert.equal(es.element, "Rayo");
-    assert.equal(es.path, "Nihilidad");
-    assert.equal(en.element, "Lightning");
-    assert.equal(en.path, "Nihility");
-    assert.equal(toCharacterDetail({ ...character, level: 1234 }, "es").levelText, "1234");
-    assert.equal(toCharacterDetail({ ...character, level: 12345 }, "en").levelText, "12,345");
+    assert.equal(detail.element, "Rayo");
+    assert.equal(detail.path, "Nihilidad");
+    assert.equal(toCharacterDetail({ ...character, level: 1234 }).levelText, "1234");
 });
 
 test("describes the equipped light cone", () => {
-    const { lightCone } = toCharacterDetail(character, "es");
+    const { lightCone } = toCharacterDetail(character);
 
     assert.deepEqual(lightCone, {
         isEquipped: true,
@@ -41,18 +37,15 @@ test("describes the equipped light cone", () => {
 });
 
 test("falls back when optional data is missing", () => {
-    const detail = toCharacterDetail(
-        {
-            id: 1,
-            icon: "",
-            name: " ",
-            element: "void",
-            path: 42,
-            equip: undefined,
-            memosprite: undefined,
-        },
-        "es",
-    );
+    const detail = toCharacterDetail({
+        id: 1,
+        icon: "",
+        name: " ",
+        element: "void",
+        path: 42,
+        equip: undefined,
+        memosprite: undefined,
+    });
 
     assert.equal(detail.name, "Personaje desconocido");
     assert.equal(detail.icon, "/fallbacks/icon.svg");
@@ -66,7 +59,7 @@ test("falls back when optional data is missing", () => {
 });
 
 test("keeps memosprite data with fallbacks", () => {
-    const detail = toCharacterDetail({ ...character, memosprite: { icon: "m.png" } }, "en");
+    const detail = toCharacterDetail({ ...character, memosprite: { icon: "m.png" } });
 
     assert.deepEqual(detail.memosprite, { name: "Memosprite", icon: "m.png" });
 });
