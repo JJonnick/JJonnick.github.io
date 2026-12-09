@@ -161,3 +161,83 @@ test("the clear button resets the search and the hint swaps with it", () => {
     assert.deepEqual(visibleCards(document), ["A", "B"]);
     assert.equal(document.activeElement, document.querySelector("[data-filter-search]"));
 });
+
+test("a pagination link changes page in place, with router-compatible history and head", () => {
+    const window = new Window({ url: "https://example.test/characters?rarity=4" });
+    const document = window.document;
+    document.head.innerHTML = `
+        <link rel="canonical" href="https://site.test/characters/" />
+        <meta property="og:url" content="https://site.test/characters/" />
+    `;
+    document.body.innerHTML = `
+        <main id="main-content"><h1>Lista</h1>
+        <div id="character-filters" data-base-path="/characters" data-page-size="1">
+            <button type="button" data-filter-rarity="all">Todas</button>
+            <button type="button" data-filter-rarity="4">4</button>
+        </div>
+        <div id="character-grid">
+            <article data-filter-card data-rarity="4">A</article>
+            <article data-filter-card data-rarity="5">B</article>
+            <article data-filter-card data-rarity="4">C</article>
+        </div>
+        <nav data-pagination-nav>
+            <a data-page-number="1" href="/characters?rarity=4">1</a>
+            <a data-page-number="2" href="/characters/2?rarity=4">2</a>
+        </nav></main>
+    `;
+    window.history.replaceState({ index: 3, scrollX: 0, scrollY: 0 }, "");
+    initCharacterFilters(
+        document as unknown as globalThis.Document,
+        window as unknown as Parameters<typeof initCharacterFilters>[1],
+    );
+    assert.deepEqual(visibleCards(document), ["A"]);
+
+    const click = new window.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 });
+    document.querySelector('[data-page-number="2"]')?.dispatchEvent(click);
+
+    assert.equal(click.defaultPrevented, true);
+    assert.equal(window.location.pathname, "/characters/2");
+    assert.equal(window.location.search, "?rarity=4");
+    assert.deepEqual(window.history.state, { index: 4, scrollX: 0, scrollY: 0 });
+    assert.deepEqual(visibleCards(document), ["C"]);
+    assert.equal(
+        document.querySelector('[data-page-number="2"]')?.getAttribute("aria-current"),
+        "page",
+    );
+    assert.equal(
+        document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+        "https://site.test/characters/2/",
+    );
+    assert.equal(
+        document.querySelector('meta[property="og:url"]')?.getAttribute("content"),
+        "https://site.test/characters/2/",
+    );
+    assert.equal(document.activeElement, document.querySelector("h1"));
+});
+
+test("modified clicks on pagination links are left to the browser", () => {
+    const window = new Window({ url: "https://example.test/characters" });
+    const document = window.document;
+    document.body.innerHTML = `
+        <div id="character-filters" data-base-path="/characters" data-page-size="1"></div>
+        <div id="character-grid">
+            <article data-filter-card>A</article>
+            <article data-filter-card>B</article>
+        </div>
+        <nav data-pagination-nav><a data-page-number="2" href="/characters/2">2</a></nav>
+    `;
+    initCharacterFilters(
+        document as unknown as globalThis.Document,
+        window as unknown as Parameters<typeof initCharacterFilters>[1],
+    );
+
+    const click = new window.MouseEvent("click", {
+        bubbles: true,
+        cancelable: true,
+        ctrlKey: true,
+    });
+    document.querySelector('[data-page-number="2"]')?.dispatchEvent(click);
+
+    assert.equal(click.defaultPrevented, false);
+    assert.deepEqual(visibleCards(document), ["A"]);
+});
