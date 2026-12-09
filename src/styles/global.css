@@ -169,3 +169,10 @@
         --num: var(--target);
     }
 }
+
+/* An in-place page change of the Character list never pairs a card with itself (each character
+   lives on one page), so the per-card names would only add snapshot layers that fade like the root.
+   Unlayered on purpose: Astro assigns these names in unlayered styles. */
+html[data-page-swap] [data-filter-card] [data-astro-transition-scope] {
+    view-transition-name: none;
+}

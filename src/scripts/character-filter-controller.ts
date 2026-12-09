@@ -4,8 +4,10 @@ import {
     getCharacterListView,
     getFilteredListUrl,
 } from "../services/character-list.ts";
+import { focusPageStart } from "./page-focus.ts";
 
 interface CharacterFilterHistory {
+    readonly state: unknown;
     pushState(data: unknown, unused: string, url?: string | URL | null): void;
     replaceState(data: unknown, unused: string, url?: string | URL | null): void;
 }
@@ -13,6 +15,8 @@ interface CharacterFilterHistory {
 interface CharacterFilterWindow extends EventTarget {
     location: { href: string };
     history: CharacterFilterHistory;
+    scrollTo(options: ScrollToOptions): void;
+    setTimeout(handler: () => void, timeout?: number): unknown;
 }
 
 type FilterKey = "element" | "rarity";
@@ -64,6 +68,43 @@ function applyPagination(document: Document, { pagination }: CharacterListView<u
     const endEllipsis = document.querySelector<HTMLElement>("[data-page-end-ellipsis]");
     if (startEllipsis) startEllipsis.hidden = !pagination.showStartEllipsis;
     if (endEllipsis) endEllipsis.hidden = !pagination.showEndEllipsis;
+}
+
+/** Same canonical URL the build writes for `pathname` (directory format, trailing slash). */
+function syncCanonicalUrl(document: Document, pathname: string) {
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) return;
+    const href = new URL(pathname.endsWith("/") ? pathname : `${pathname}/`, canonical.href).href;
+    canonical.setAttribute("href", href);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", href);
+}
+
+/** Mirrors the ClientRouter's route announcement for screen readers. */
+function announceRoute(document: Document, window: CharacterFilterWindow) {
+    let announcer = document.querySelector<HTMLElement>(".astro-route-announcer");
+    if (!announcer) {
+        announcer = document.createElement("div");
+        announcer.setAttribute("aria-live", "assertive");
+        announcer.setAttribute("aria-atomic", "true");
+        announcer.className = "astro-route-announcer";
+        document.body.append(announcer);
+    }
+    announcer.textContent = "";
+    const target = announcer;
+    window.setTimeout(() => {
+        target.textContent = document.title;
+    }, 60);
+}
+
+function isPlainLeftClick(event: MouseEvent): boolean {
+    return (
+        !event.defaultPrevented &&
+        event.button === 0 &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.shiftKey &&
+        !event.altKey
+    );
 }
 
 export function initCharacterFilters(
@@ -181,6 +222,54 @@ export function initCharacterFilters(
     };
     window.addEventListener("popstate", onPopState);
     cleanupCallbacks.push(() => window.removeEventListener("popstate", onPopState));
+
+    // Every page route already holds every card, so changing page only re-renders this document
+    // instead of letting the ClientRouter fetch, parse and swap in another copy of it. History
+    // entries keep the router's state shape, so back/forward still go through the router.
+    const paginationNav = document.querySelector<HTMLElement>("[data-pagination-nav]");
+    if (paginationNav) {
+        const onPageClick = (event: MouseEvent) => {
+            if (!isPlainLeftClick(event)) return;
+            const link = (event.target as Element | null)?.closest<HTMLAnchorElement>("a[href]");
+            if (!link || !paginationNav.contains(link)) return;
+            const current = new URL(window.location.href);
+            const target = new URL(link.href, current);
+            if (target.origin !== current.origin || target.hash || link.target) return;
+            event.preventDefault();
+
+            const showPage = () => {
+                if (target.href !== current.href) {
+                    const state = window.history.state as { index?: number } | null;
+                    window.history.pushState(
+                        { index: (state?.index ?? 0) + 1, scrollX: 0, scrollY: 0 },
+                        "",
+                        target.pathname + target.search,
+                    );
+                }
+                view = render();
+                syncCanonicalUrl(document, target.pathname);
+                window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+                focusPageStart(document);
+            };
+
+            if (typeof document.startViewTransition === "function") {
+                // Same direction attribute the router sets, so its transition CSS applies unchanged.
+                // `data-page-swap` drops the per-card names (see global.css): they never pair here.
+                const root = document.documentElement;
+                root.setAttribute("data-astro-transition", "forward");
+                root.setAttribute("data-page-swap", "");
+                document.startViewTransition(showPage).finished.finally(() => {
+                    root.removeAttribute("data-astro-transition");
+                    root.removeAttribute("data-page-swap");
+                });
+            } else {
+                showPage();
+            }
+            announceRoute(document, window);
+        };
+        paginationNav.addEventListener("click", onPageClick);
+        cleanupCallbacks.push(() => paginationNav.removeEventListener("click", onPageClick));
+    }
 
     return () => {
         for (const cleanup of cleanupCallbacks) cleanup();
