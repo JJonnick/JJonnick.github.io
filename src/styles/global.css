@@ -170,9 +170,60 @@
     }
 }
 
+/* Character portraits and names morph between the Character list and Character detail. This is
+   what `transition:name` emitted per element (Astro's default `fade`), written once instead of
+   once per card. Names come from the `--transition-name` inline custom property. */
+[data-named-transition] {
+    view-transition-name: var(--transition-name);
+    view-transition-class: named;
+}
+
+@layer astro {
+    ::view-transition-old(.named) {
+        animation-duration: 180ms;
+        animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+        animation-fill-mode: both;
+        animation-name: astroFadeOut;
+    }
+    /* Per-element styles used to leave with the old page, so an unpaired old image kept the
+       browser's default fade. */
+    ::view-transition-old(.named):only-child {
+        animation: revert;
+    }
+    ::view-transition-new(.named) {
+        animation-duration: 180ms;
+        animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+        animation-fill-mode: both;
+        animation-name: astroFadeIn;
+    }
+}
+
+/* ClientRouter fallback for browsers without view transitions. */
+[data-astro-transition-fallback="old"] [data-named-transition],
+[data-astro-transition-fallback="old"][data-named-transition] {
+    animation-duration: 180ms;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    animation-fill-mode: both;
+    animation-name: astroFadeOut;
+}
+[data-astro-transition-fallback="new"] [data-named-transition],
+[data-astro-transition-fallback="new"][data-named-transition] {
+    animation-duration: 180ms;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    animation-fill-mode: both;
+    animation-name: astroFadeIn;
+}
+
+@media (prefers-reduced-motion) {
+    [data-named-transition] {
+        /* biome-ignore lint/complexity/noImportantStyles: mirrors Astro's rule; it must beat the more specific fallback selectors above */
+        animation: none !important;
+    }
+}
+
 /* An in-place page change of the Character list never pairs a card with itself (each character
    lives on one page), so the per-card names would only add snapshot layers that fade like the root.
-   Unlayered on purpose: Astro assigns these names in unlayered styles. */
-html[data-page-swap] [data-filter-card] [data-astro-transition-scope] {
+   Unlayered on purpose, like the name assignment above. */
+html[data-page-swap] [data-filter-card] [data-named-transition] {
     view-transition-name: none;
 }

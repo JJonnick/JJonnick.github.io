@@ -52,7 +52,8 @@ const { lightCone, memosprite, labels } = detail;
                 <div class="flex flex-col items-center gap-1">
                     <h1
                         class="text-heading-page"
-                        transition:name={`char-name-${detail.id}`}
+                        data-named-transition
+                        style={`--transition-name: char-name-${detail.id}`}
                     >
                         {detail.name}
                     </h1>
