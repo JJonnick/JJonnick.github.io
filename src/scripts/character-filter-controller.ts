@@ -3,8 +3,32 @@ import {
     type CharacterListView,
     getCharacterListView,
     getFilteredListUrl,
+    isCharacterListPath,
 } from "../services/character-list.ts";
+import { eventElement } from "./event-element.ts";
 import { focusPageStart } from "./page-focus.ts";
+
+/** History entry state written by the ClientRouter (and mirrored here). */
+interface RouterHistoryState {
+    index?: number;
+    scrollX?: number;
+    scrollY?: number;
+}
+
+/** The parts of the ClientRouter's `astro:before-preparation` event used here. */
+interface RouterPreparationEvent extends Event {
+    to: URL;
+    navigationType: "push" | "replace" | "traverse";
+    loader: () => Promise<void>;
+    newDocument: Document;
+}
+
+/** The parts of the ClientRouter's `astro:before-swap` event used here. */
+interface RouterSwapEvent extends Event {
+    to: URL;
+    viewTransition?: { finished: Promise<void> };
+    swap: () => void;
+}
 
 interface CharacterFilterHistory {
     readonly state: unknown;
@@ -228,12 +252,13 @@ export function initCharacterFilters(
 
     // Every page route already holds every card, so changing page only re-renders this document
     // instead of letting the ClientRouter fetch, parse and swap in another copy of it. History
-    // entries keep the router's state shape, so back/forward still go through the router.
+    // entries keep the router's state shape.
+    const root = document.documentElement;
     const paginationNav = document.querySelector<HTMLElement>("[data-pagination-nav]");
     if (paginationNav) {
         const onPageClick = (event: MouseEvent) => {
             if (!isPlainLeftClick(event)) return;
-            const link = (event.target as Element | null)?.closest<HTMLAnchorElement>("a[href]");
+            const link = eventElement(event)?.closest<HTMLAnchorElement>("a[href]");
             if (!link || !paginationNav.contains(link)) return;
             const current = new URL(window.location.href);
             const target = new URL(link.href, current);
@@ -242,7 +267,7 @@ export function initCharacterFilters(
 
             const showPage = () => {
                 if (target.href !== current.href) {
-                    const state = window.history.state as { index?: number } | null;
+                    const state = window.history.state as RouterHistoryState | null;
                     window.history.pushState(
                         { index: (state?.index ?? 0) + 1, scrollX: 0, scrollY: 0 },
                         "",
@@ -258,7 +283,6 @@ export function initCharacterFilters(
             if (typeof document.startViewTransition === "function") {
                 // Same direction attribute the router sets, so its transition CSS applies unchanged.
                 // `data-page-swap` drops the per-card names (see global.css): they never pair here.
-                const root = document.documentElement;
                 root.setAttribute("data-astro-transition", "forward");
                 root.setAttribute("data-page-swap", "");
                 document.startViewTransition(showPage).finished.finally(() => {
@@ -273,6 +297,46 @@ export function initCharacterFilters(
         paginationNav.addEventListener("click", onPageClick);
         cleanupCallbacks.push(() => paginationNav.removeEventListener("click", onPageClick));
     }
+
+    // Back/forward to another page of this list: `onPopState` above has already rendered it, so
+    // the router gets this document instead of fetching the page, and its swap only re-renders and
+    // updates the head. The router still restores scroll, moves focus and announces the route.
+    const pageCount = Math.max(1, Math.ceil(cards.length / pageSize));
+    let inPlaceTarget: string | undefined;
+    const onBeforePreparation = (event: Event) => {
+        const preparation = event as RouterPreparationEvent;
+        const { to, navigationType } = preparation;
+        inPlaceTarget = undefined;
+        if (navigationType !== "traverse") return;
+        if (to.origin !== new URL(window.location.href).origin) return;
+        if (!isCharacterListPath(to.pathname, basePath, pageCount)) return;
+        inPlaceTarget = to.href;
+        preparation.loader = async () => {
+            preparation.newDocument = document;
+        };
+        root.setAttribute("data-page-swap", "");
+    };
+    const onBeforeSwap = (event: Event) => {
+        const swap = event as RouterSwapEvent;
+        if (swap.to.href !== inPlaceTarget) return;
+        swap.swap = () => {
+            view = render();
+            syncCanonicalUrl(document, swap.to.pathname);
+            // A real swap replaces <body>, dropping the router's earlier route announcers.
+            for (const announcer of document.querySelectorAll(".astro-route-announcer")) {
+                announcer.remove();
+            }
+        };
+        const done = () => root.removeAttribute("data-page-swap");
+        if (swap.viewTransition) swap.viewTransition.finished.then(done, done);
+        else done();
+    };
+    document.addEventListener("astro:before-preparation", onBeforePreparation);
+    document.addEventListener("astro:before-swap", onBeforeSwap);
+    cleanupCallbacks.push(() => {
+        document.removeEventListener("astro:before-preparation", onBeforePreparation);
+        document.removeEventListener("astro:before-swap", onBeforeSwap);
+    });
 
     return () => {
         for (const cleanup of cleanupCallbacks) cleanup();

@@ -241,3 +241,85 @@ test("modified clicks on pagination links are left to the browser", () => {
     assert.equal(click.defaultPrevented, false);
     assert.deepEqual(visibleCards(document), ["A"]);
 });
+
+function pagedList(url: string) {
+    const window = new Window({ url });
+    const document = window.document;
+    const canonical = `https://site.test${new URL(url).pathname.replace(/\/?$/, "/")}`;
+    document.head.innerHTML = `
+        <link rel="canonical" href="${canonical}" />
+        <meta property="og:url" content="${canonical}" />
+    `;
+    document.body.innerHTML = `
+        <main id="main-content"><h1>Lista</h1>
+        <div id="character-filters" data-base-path="/characters" data-page-size="1"></div>
+        <div id="character-grid">
+            <article data-filter-card>A</article>
+            <article data-filter-card>B</article>
+        </div>
+        <nav data-pagination-nav>
+            <a data-page-number="1" href="/characters">1</a>
+            <a data-page-number="2" href="/characters/2">2</a>
+        </nav></main>
+    `;
+    initCharacterFilters(
+        document as unknown as globalThis.Document,
+        window as unknown as Parameters<typeof initCharacterFilters>[1],
+    );
+    return { window, document };
+}
+
+/** Dispatches the ClientRouter's preparation and swap events the way it does on back/forward. */
+function routerTraverse(window: Window, to: string) {
+    const document = window.document;
+    const defaultLoader = async () => undefined;
+    const defaultSwap = () => undefined;
+    const preparation = Object.assign(new window.Event("astro:before-preparation"), {
+        to: new URL(to),
+        navigationType: "traverse",
+        loader: defaultLoader,
+        newDocument: undefined as unknown,
+    });
+    document.dispatchEvent(preparation);
+    const swap = Object.assign(new window.Event("astro:before-swap"), {
+        to: new URL(to),
+        swap: defaultSwap,
+    });
+    document.dispatchEvent(swap);
+    return {
+        preparation,
+        swap,
+        usedDefaultLoader: preparation.loader === defaultLoader,
+        usedDefaultSwap: swap.swap === defaultSwap,
+    };
+}
+
+test("back/forward between pages of the list reuses this document instead of fetching", async () => {
+    const { window, document } = pagedList("https://example.test/characters/2");
+    window.history.replaceState({ index: 1, scrollX: 0, scrollY: 0 }, "", "/characters");
+    window.dispatchEvent(
+        new window.PopStateEvent("popstate", { state: { index: 1, scrollX: 0, scrollY: 0 } }),
+    );
+    const traverse = routerTraverse(window, "https://example.test/characters");
+
+    assert.equal(traverse.usedDefaultLoader, false);
+    await traverse.preparation.loader();
+    assert.equal(traverse.preparation.newDocument, document);
+    assert.equal(traverse.usedDefaultSwap, false);
+    traverse.swap.swap();
+    assert.deepEqual(visibleCards(document), ["A"]);
+    assert.equal(document.querySelector("[data-pagination-nav] [aria-current]")?.textContent, "1");
+    assert.equal(
+        document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+        "https://site.test/characters/",
+    );
+});
+
+test("back/forward to another route, such as a Character detail, is left to the router", () => {
+    const { window } = pagedList("https://example.test/characters/2");
+    window.history.replaceState({ index: 1, scrollX: 0, scrollY: 0 }, "", "/characters/10000060");
+    const traverse = routerTraverse(window, "https://example.test/characters/10000060");
+
+    assert.equal(traverse.usedDefaultLoader, true);
+    assert.equal(traverse.usedDefaultSwap, true);
+});

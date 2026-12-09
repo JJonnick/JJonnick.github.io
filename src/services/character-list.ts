@@ -104,10 +104,28 @@ function readFilters(
     return { ...rest, query: q.trim() };
 }
 
+function escapeRegExp(text: string): string {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function readRequestedPage(pathname: string, basePath: string): number {
-    const escapedBasePath = basePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const match = pathname.match(new RegExp(`^${escapedBasePath}/(\\d+)/?$`));
+    const match = pathname.match(new RegExp(`^${escapeRegExp(basePath)}/(\\d+)/?$`));
     return Number(match?.[1] ?? "1");
+}
+
+/**
+ * True for page 1 (`basePath`) and the `basePath/N` routes of the same Character list, with N up
+ * to `pageCount`. The bound matters: Character detail routes are `basePath/<numeric id>` too.
+ */
+export function isCharacterListPath(
+    pathname: string,
+    basePath: string,
+    pageCount: number,
+): boolean {
+    const match = pathname.match(new RegExp(`^${escapeRegExp(basePath)}(?:/(\\d+))?/?$`));
+    if (!match) return false;
+    const page = Number(match[1] ?? "1");
+    return page >= 1 && page <= pageCount;
 }
 
 function pagePath(basePath: string, page: number): string {
