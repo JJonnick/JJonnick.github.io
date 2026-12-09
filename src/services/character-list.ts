@@ -232,8 +232,7 @@ export function getCharacterNeighbors(
     const index = items.findIndex((item) => String(item.id) === String(id));
     if (index === -1) return {};
 
-    const pick = (item: CharacterNeighbor | undefined) =>
-        item && { id: item.id, name: item.name };
+    const pick = (item: CharacterNeighbor | undefined) => item && { id: item.id, name: item.name };
     return {
         ...(index > 0 && { prev: pick(items[index - 1]) }),
         ...(index < items.length - 1 && { next: pick(items[index + 1]) }),

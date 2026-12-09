@@ -15,6 +15,7 @@ Este proyecto utiliza [Conventional Commits](https://www.conventionalcommits.org
 ```
 
 ### Tipos permitidos:
+
 - `feat`: Nueva funcionalidad
 - `fix`: Corrección de errores
 - `docs`: Cambios en documentación
@@ -28,6 +29,7 @@ Este proyecto utiliza [Conventional Commits](https://www.conventionalcommits.org
 - `revert`: Revertir un commit anterior
 
 ### Ejemplos:
+
 ```
 feat: add character details page
 fix: resolve image loading issue
@@ -35,6 +37,7 @@ docs: update README with commit guidelines
 ```
 
 ### Información adicional
+
 - Datos obtenidos desde un repositorio privado usando **genshin.py**
 - Assets obtenidos desde https://genshin-impact.fandom.com/ y https://github.com/genshindev/api
 
@@ -95,6 +98,7 @@ Este repo usa estas capas de configuración:
 - El submódulo de Addy se actualiza automáticamente con el workflow `agent-skills-sync`.
 
 ### Ejemplos rápidos
+
 - `Usa code-review-and-quality para revisar los cambios actuales con foco en regresión.`
 - `Usa tdd para implementar este cambio con una prueba por cada slice vertical.`
 - `Activa caveman full para responder de forma concisa durante esta sesión.`

@@ -23,8 +23,20 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - name: Check changes
-        run: pnpm install --frozen-lockfile && pnpm check
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm check
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format
+        run: pnpm format:check
 
   lighthouse:
     runs-on: ubuntu-latest
