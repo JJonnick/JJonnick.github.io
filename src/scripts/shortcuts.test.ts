@@ -155,3 +155,22 @@ test("Esc does nothing on pages without a back link, or while typing", () => {
 
     assert.equal(clicks, 0);
 });
+
+test("a shortcut dispatched on the document itself still runs", () => {
+    const window = setup('<a href="#next" data-page-next-link>Next</a>');
+    let clicks = 0;
+    window.document.querySelector("[data-page-next-link]")?.addEventListener("click", (event) => {
+        event.preventDefault();
+        clicks++;
+    });
+
+    const event = new window.KeyboardEvent("keydown", {
+        bubbles: true,
+        cancelable: true,
+        code: "ArrowRight",
+        shiftKey: true,
+    });
+    window.document.dispatchEvent(event);
+
+    assert.equal(clicks, 1);
+});

@@ -1,3 +1,5 @@
+import { eventElement } from "./event-element.ts";
+
 const ITEM_SELECTOR = "a[href], button";
 const KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"]);
 
@@ -68,7 +70,7 @@ export function initArrowNavigation(document: Document): () => void {
         ) {
             return;
         }
-        const target = event.target as Element | null;
+        const target = eventElement(event);
         const container = target?.closest("[data-arrow-nav]");
         if (!container) return;
 
