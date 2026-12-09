@@ -55,7 +55,8 @@ const statValueClass = "text-lg font-semibold text-slate-900 dark:text-slate-100
                 <div class="flex items-center gap-2">
                     <h1
                         class="text-heading-page"
-                        transition:name={`char-name-${id}`}
+                        data-named-transition
+                        style={`--transition-name: char-name-${id}`}
                     >
                         {name}
                     </h1>

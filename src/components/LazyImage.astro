@@ -27,22 +27,46 @@ const {
   class:list={["relative inline-block", aspectRatioClass]}
   style={`width:${width}px`}
 >
-  <img
-    data-lazy-image-source
-    src={src}
-    alt={alt}
-    width={width}
-    height={height}
-    class:list={[
-      className,
-      "h-full w-full object-contain [content-visibility:auto]",
-      "opacity-0 transition-opacity duration-200",
-    ]}
-    transition:name={transitionName}
-    loading={loading}
-    fetchpriority={loading === "eager" ? "high" : undefined}
-    decoding="async"
-  />
+  {
+    transitionName ? (
+      <img
+        data-lazy-image-source
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        class:list={[
+          className,
+          "h-full w-full object-contain [content-visibility:auto]",
+          "opacity-0 transition-opacity duration-200",
+        ]}
+        data-named-transition
+        style={`--transition-name: ${transitionName}`}
+        loading={loading}
+        fetchpriority={loading === "eager" ? "high" : undefined}
+        decoding="async"
+      />
+    ) : (
+      // Kept on `transition:name`: without a name Astro gives the image a per-page scope name,
+      // which pairs it with the same image slot on the next page of the same kind.
+      <img
+        data-lazy-image-source
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        class:list={[
+          className,
+          "h-full w-full object-contain [content-visibility:auto]",
+          "opacity-0 transition-opacity duration-200",
+        ]}
+        transition:name={transitionName}
+        loading={loading}
+        fetchpriority={loading === "eager" ? "high" : undefined}
+        decoding="async"
+      />
+    )
+  }
   <span
     data-lazy-image-skeleton
     aria-hidden="true"
