@@ -1,3 +1,4 @@
+import { eventElement } from "./event-element.ts";
 import { findShortcut, type ShortcutId } from "./shortcut-map.ts";
 import { toggleSidebar } from "./sidebar.ts";
 
@@ -73,8 +74,7 @@ export function initShortcuts(document: Document): () => void {
         if (event.defaultPrevented) return;
         const shortcut = findShortcut(event);
         if (!shortcut) return;
-        if (!shortcut.whileTyping && (event.target as Element | null)?.closest(TYPING_SELECTOR))
-            return;
+        if (!shortcut.whileTyping && eventElement(event)?.closest(TYPING_SELECTOR)) return;
 
         if (ACTIONS[shortcut.id](document) !== false) event.preventDefault();
     };

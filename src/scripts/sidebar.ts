@@ -1,3 +1,5 @@
+import { eventElement } from "./event-element.ts";
+
 const STORAGE_KEY = "sidebar";
 const COLLAPSED = "collapsed";
 
@@ -61,7 +63,7 @@ export function toggleSidebar(
 export function initSidebarToggle(document: Document, storage: SidebarStorage): () => void {
     syncSidebarToggles(document);
     const onClick = (event: Event) => {
-        if ((event.target as Element | null)?.closest("[data-sidebar-toggle]")) {
+        if (eventElement(event)?.closest("[data-sidebar-toggle]")) {
             toggleSidebar(document, storage);
         }
     };
