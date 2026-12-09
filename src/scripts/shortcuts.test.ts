@@ -63,7 +63,11 @@ test("Shift+Arrow is left to text selection while typing", () => {
         clicks++;
     });
 
-    const event = press(window, { code: "ArrowRight", shiftKey: true }, window.document.getElementById("q"));
+    const event = press(
+        window,
+        { code: "ArrowRight", shiftKey: true },
+        window.document.getElementById("q"),
+    );
 
     assert.equal(clicks, 0);
     assert.equal(event.defaultPrevented, false);
@@ -72,7 +76,11 @@ test("Shift+Arrow is left to text selection while typing", () => {
 test("Ctrl+K focuses the search box, even from another field", () => {
     const window = setup('<input id="other" /><input type="search" id="s" data-filter-search />');
 
-    const event = press(window, { code: "KeyK", ctrlKey: true }, window.document.getElementById("other"));
+    const event = press(
+        window,
+        { code: "KeyK", ctrlKey: true },
+        window.document.getElementById("other"),
+    );
 
     assert.equal(window.document.activeElement, window.document.getElementById("s"));
     assert.equal(event.defaultPrevented, true);
@@ -85,7 +93,9 @@ test("Ctrl+K is left to the browser when the page has no search", () => {
 });
 
 test("Alt+G opens the game menu and focuses the current game", () => {
-    const window = setup('<div id="game-switcher-popover"><a href="#a" aria-current="page">A</a></div>');
+    const window = setup(
+        '<div id="game-switcher-popover"><a href="#a" aria-current="page">A</a></div>',
+    );
     const popover = window.document.getElementById("game-switcher-popover") as unknown as {
         showPopover: () => void;
         matches: (selector: string) => boolean;

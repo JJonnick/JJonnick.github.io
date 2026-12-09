@@ -59,7 +59,13 @@ function getItems(container: Element): HTMLElement[] {
  */
 export function initArrowNavigation(document: Document): () => void {
     const onKeyDown = (event: KeyboardEvent) => {
-        if (!KEYS.has(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        if (
+            !KEYS.has(event.key) ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey
+        ) {
             return;
         }
         const target = event.target as Element | null;

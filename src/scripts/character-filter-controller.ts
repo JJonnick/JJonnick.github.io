@@ -181,7 +181,10 @@ export function initCharacterFilters(
         // Typing replaces the entry instead of pushing one per keystroke.
         const onInput = () => {
             const url = new URL(window.location.href);
-            const next = getFilteredListUrl(url, basePath, { ...view.filters, query: searchInput.value });
+            const next = getFilteredListUrl(url, basePath, {
+                ...view.filters,
+                query: searchInput.value,
+            });
             window.history.replaceState({}, "", next);
             view = render();
         };

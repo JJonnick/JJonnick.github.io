@@ -17,7 +17,8 @@ function openGameSwitcher(document: Document) {
     }
     popover.showPopover();
     const target =
-        popover.querySelector<HTMLElement>("[aria-current]") ?? popover.querySelector<HTMLElement>("a");
+        popover.querySelector<HTMLElement>("[aria-current]") ??
+        popover.querySelector<HTMLElement>("a");
     target?.focus();
 }
 
@@ -72,7 +73,8 @@ export function initShortcuts(document: Document): () => void {
         if (event.defaultPrevented) return;
         const shortcut = findShortcut(event);
         if (!shortcut) return;
-        if (!shortcut.whileTyping && (event.target as Element | null)?.closest(TYPING_SELECTOR)) return;
+        if (!shortcut.whileTyping && (event.target as Element | null)?.closest(TYPING_SELECTOR))
+            return;
 
         if (ACTIONS[shortcut.id](document) !== false) event.preventDefault();
     };

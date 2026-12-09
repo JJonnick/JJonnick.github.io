@@ -54,7 +54,11 @@ test("ignores keys outside arrow containers", () => {
     window.document.body.innerHTML = '<button id="a">A</button>';
     initArrowNavigation(window.document as unknown as Document);
 
-    const event = new window.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true });
+    const event = new window.KeyboardEvent("keydown", {
+        key: "ArrowRight",
+        bubbles: true,
+        cancelable: true,
+    });
     window.document.getElementById("a")?.dispatchEvent(event);
 
     assert.equal(event.defaultPrevented, false);

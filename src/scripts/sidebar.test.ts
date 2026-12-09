@@ -6,7 +6,11 @@ import { carrySidebarToDocument, initSidebarToggle, toggleSidebar } from "./side
 function setup(html = '<button data-sidebar-toggle aria-expanded="true"></button>') {
     const window = new Window({ url: "https://example.test/" });
     window.document.body.innerHTML = html;
-    return { window, document: window.document as unknown as Document, storage: window.localStorage };
+    return {
+        window,
+        document: window.document as unknown as Document,
+        storage: window.localStorage,
+    };
 }
 
 test("toggling collapses, expands and persists the state", () => {

@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getCharacterListView, getCharacterNeighbors, getFilteredListUrl } from "./character-list.ts";
+import {
+    getCharacterListView,
+    getCharacterNeighbors,
+    getFilteredListUrl,
+} from "./character-list.ts";
 
 const BASE = "https://example.test";
 const options = { basePath: "/characters", pageSize: 24 };
@@ -156,14 +160,20 @@ test("searches names ignoring case and diacritics, together with other filters",
     assert.deepEqual(names("/characters?q=JOSE"), ["José", "Josephine"]);
     assert.deepEqual(names("/characters?q=jos&rarity=5"), ["José"]);
     assert.deepEqual(names("/characters?q=%20%20"), ["José", "Jean", "Josephine"]);
-    assert.equal(getCharacterListView(items, new URL("/characters?q=zzz", BASE), options).isEmpty, true);
+    assert.equal(
+        getCharacterListView(items, new URL("/characters?q=zzz", BASE), options).isEmpty,
+        true,
+    );
 });
 
 test("search URLs keep or drop the query and reset to the first page", () => {
     const url = new URL("/characters/3?q=ayaka&element=fire", BASE);
     const filters = { element: "fire", rarity: "all" };
 
-    assert.equal(getFilteredListUrl(url, "/characters", filters), "/characters?q=ayaka&element=fire");
+    assert.equal(
+        getFilteredListUrl(url, "/characters", filters),
+        "/characters?q=ayaka&element=fire",
+    );
     assert.equal(
         getFilteredListUrl(url, "/characters", { ...filters, query: "kok" }),
         "/characters?q=kok&element=fire",

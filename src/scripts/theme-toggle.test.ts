@@ -34,7 +34,10 @@ test("carries the dark theme onto the incoming document", () => {
     const incoming = new Window({ url: "https://example.test/next" });
     current.document.documentElement.classList.add("dark");
 
-    carryThemeToDocument(incoming.document as unknown as Document, current.document as unknown as Document);
+    carryThemeToDocument(
+        incoming.document as unknown as Document,
+        current.document as unknown as Document,
+    );
 
     assert.equal(incoming.document.documentElement.classList.contains("dark"), true);
 });
@@ -44,7 +47,10 @@ test("carries the light theme onto the incoming document", () => {
     const incoming = new Window({ url: "https://example.test/next" });
     incoming.document.documentElement.classList.add("dark");
 
-    carryThemeToDocument(incoming.document as unknown as Document, current.document as unknown as Document);
+    carryThemeToDocument(
+        incoming.document as unknown as Document,
+        current.document as unknown as Document,
+    );
 
     assert.equal(incoming.document.documentElement.classList.contains("dark"), false);
 });
