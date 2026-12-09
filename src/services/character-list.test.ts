@@ -4,6 +4,7 @@ import {
     getCharacterListView,
     getCharacterNeighbors,
     getFilteredListUrl,
+    isCharacterListPath,
 } from "./character-list.ts";
 
 const BASE = "https://example.test";
@@ -198,4 +199,21 @@ test("neighbours follow the list order and stop at the ends", () => {
     assert.deepEqual(getCharacterNeighbors(items, 1), { next: { id: 2, name: "B" } });
     assert.deepEqual(getCharacterNeighbors(items, "3"), { prev: { id: 2, name: "B" } });
     assert.deepEqual(getCharacterNeighbors(items, 99), {});
+});
+
+test("recognises the page routes of the same Character list, not detail routes", () => {
+    for (const path of ["/characters", "/characters/", "/characters/2", "/characters/4/"]) {
+        assert.equal(isCharacterListPath(path, "/characters", 4), true, path);
+    }
+    for (const path of [
+        "/characters/5",
+        "/characters/0",
+        "/characters/10000060",
+        "/characterss",
+        "/hsr/characters/2",
+        "/",
+    ]) {
+        assert.equal(isCharacterListPath(path, "/characters", 4), false, path);
+    }
+    assert.equal(isCharacterListPath("/hsr/characters/3", "/hsr/characters", 3), true);
 });
