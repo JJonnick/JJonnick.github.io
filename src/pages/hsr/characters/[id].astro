@@ -32,7 +32,6 @@ const { lightCone, memosprite, labels } = detail;
 ---
 
 <Layout title={detail.name}>
-    <link slot="head" rel="preload" as="image" href={detail.icon} />
     <Content>
         <article class="mx-auto w-full max-w-4xl space-y-5">
             <header
@@ -42,10 +41,10 @@ const { lightCone, memosprite, labels } = detail;
                     transitionName={`char-icon-${detail.id}`}
                     class="rounded-2xl bg-slate-100 p-1 ring-1 ring-slate-300 dark:bg-slate-800 dark:ring-slate-700"
                     src={detail.icon}
+                    fallbackSrc={detail.fallbackIcon}
                     alt={`${detail.name} ${labels.avatarSuffix}`}
                     width={120}
-                    height={141}
-                    aspectRatioClass="aspect-[40/47]"
+                    height={120}
                     loading="eager"
                 />
 

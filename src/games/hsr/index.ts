@@ -7,6 +7,7 @@ import hsrQuantum from "@assets/elements/hsr/quantum.png";
 import hsrWind from "@assets/elements/hsr/wind.png";
 import { type ElementVisual, elementBadgeBg, type Game } from "@/games/game";
 import { HSR_ELEMENT_LABELS } from "@/games/hsr/i18n";
+import { toPortraitSrc } from "@/games/hsr/portrait";
 
 const HSR_ELEMENTS = [
     "fire",
@@ -41,9 +42,10 @@ export const hsr: Game = {
     elementVisuals: ELEMENT_VISUALS,
     portrait: {
         width: 120,
-        height: 141,
-        aspectClass: "aspect-[40/47]",
-        imageClass: "min-h-[141px] rounded-2xl",
+        height: 120,
+        aspectClass: "aspect-square",
+        imageClass: "min-h-30 rounded-2xl",
+        toSrc: toPortraitSrc,
     },
     copy: {
         tagline: "Consulta tu progreso y personajes en Honkai: Star Rail.",

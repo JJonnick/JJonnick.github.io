@@ -31,7 +31,8 @@ const elementVisual = game.elementVisuals[normalizeElement(char.element)];
       <LazyImage
         transitionName={`char-icon-${char.id}`}
         class={imageClass}
-        src={char.icon}
+        src={game.portrait.toSrc?.(char) ?? char.icon}
+        fallbackSrc={char.icon}
         alt=""
         width={imageWidth}
         height={imageHeight}

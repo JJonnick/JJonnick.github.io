@@ -6,6 +6,15 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
     site: "https://jjonnick.github.io",
     integrations: [sitemap()],
+    image: {
+        // Hosts of the synced icons, downloaded and re-encoded at build time.
+        domains: [
+            "enka.network",
+            "act-webstatic.hoyoverse.com",
+            "fastcdn.hoyoverse.com",
+            "raw.githubusercontent.com",
+        ],
+    },
     fonts: [
         {
             provider: fontProviders.fontsource(),

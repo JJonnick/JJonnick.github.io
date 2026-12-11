@@ -48,7 +48,7 @@ test("falls back when optional data is missing", () => {
     });
 
     assert.equal(detail.name, "Personaje desconocido");
-    assert.equal(detail.icon, "/fallbacks/icon.svg");
+    assert.equal(detail.fallbackIcon, "/fallbacks/icon.svg");
     assert.equal(detail.element, "Void");
     assert.equal(detail.path, "Vía 42");
     assert.equal(detail.rarity, 1);
