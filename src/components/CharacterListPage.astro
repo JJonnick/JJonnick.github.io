@@ -27,6 +27,9 @@ const view = getCharacterListView(characters, Astro.url, {
     elementOrder: game.elements,
 });
 const visibleCharacters = new Set(view.items);
+// First rows of this page: the portraits the user is waiting for, so they don't wait for layout
+// (lazy) or share bandwidth evenly with the ones below the fold.
+const priorityCharacters = new Set(view.items.slice(0, 12));
 ---
 
 <Layout title={copy.listTitle} imageOrigin={imageOrigin}>
@@ -56,7 +59,7 @@ const visibleCharacters = new Set(view.items);
                                 data-name={item.name}
                                 hidden={!visibleCharacters.has(item)}
                             >
-                                <CardCharacter {game} char={item} />
+                                <CardCharacter {game} char={item} priority={priorityCharacters.has(item)} />
                             </div>
                         ))}
                     </div>

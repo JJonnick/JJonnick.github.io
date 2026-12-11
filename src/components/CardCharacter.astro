@@ -8,9 +8,10 @@ import type { Game } from "@/games";
 interface Props {
     game: Game;
     char: CharacterSummary;
+    priority?: boolean;
 }
 
-const { game, char } = Astro.props;
+const { game, char, priority = false } = Astro.props;
 const href = `${game.charactersPath}/${char.id}`;
 const {
     width: imageWidth,
@@ -35,6 +36,7 @@ const elementVisual = game.elementVisuals[normalizeElement(char.element)];
         width={imageWidth}
         height={imageHeight}
         aspectRatioClass={imageAspectRatioClass}
+        loading={priority ? "eager" : "lazy"}
       />
       {
         elementVisual && (
