@@ -8,9 +8,10 @@ import type { Game } from "@/games";
 interface Props {
     game: Game;
     char: CharacterSummary;
+    priority?: boolean;
 }
 
-const { game, char } = Astro.props;
+const { game, char, priority = false } = Astro.props;
 const href = `${game.charactersPath}/${char.id}`;
 const {
     width: imageWidth,
@@ -30,11 +31,13 @@ const elementVisual = game.elementVisuals[normalizeElement(char.element)];
       <LazyImage
         transitionName={`char-icon-${char.id}`}
         class={imageClass}
-        src={char.icon}
+        src={game.portrait.toSrc?.(char) ?? char.icon}
+        fallbackSrc={char.icon}
         alt=""
         width={imageWidth}
         height={imageHeight}
         aspectRatioClass={imageAspectRatioClass}
+        loading={priority ? "eager" : "lazy"}
       />
       {
         elementVisual && (

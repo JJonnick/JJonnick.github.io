@@ -24,6 +24,8 @@ export interface Game {
         height: number;
         aspectClass: string;
         imageClass: string;
+        /** Portrait to prefer over the dataset icon, which is then its fallback. */
+        toSrc?: (char: { id: number | string }) => string;
     };
     copy: {
         tagline: string;

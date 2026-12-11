@@ -1,6 +1,10 @@
 ---
+import { getImage } from "astro:assets";
+
 interface Props {
     src: string;
+    /** Used when `src` can't be downloaded. */
+    fallbackSrc?: string;
     alt: string;
     width: number;
     height: number;
@@ -12,6 +16,7 @@ interface Props {
 
 const {
     src,
+    fallbackSrc,
     alt,
     width,
     height,
@@ -20,6 +25,20 @@ const {
     transitionName,
     loading = "lazy",
 } = Astro.props;
+
+// Remote icons are downloaded and re-encoded at build time, so visitors only request this site.
+// They keep their full source resolution, so no screen gets less detail than the original.
+// Local files (the fallback icon) are served as they are.
+async function toLocalSrc(url: string) {
+    if (!/^https?:/.test(url)) return url;
+    return (await getImage({ src: url, inferSize: true, format: "avif", quality: 80 })).src;
+}
+
+const localSrc = await toLocalSrc(src).catch((error) => {
+    if (!fallbackSrc) throw error;
+    console.warn(`No se pudo descargar ${src}; se usa ${fallbackSrc}`);
+    return toLocalSrc(fallbackSrc);
+});
 ---
 
 <astro-lazy-image
@@ -31,7 +50,7 @@ const {
     transitionName ? (
       <img
         data-lazy-image-source
-        src={src}
+        src={localSrc}
         alt={alt}
         width={width}
         height={height}
@@ -51,7 +70,7 @@ const {
       // which pairs it with the same image slot on the next page of the same kind.
       <img
         data-lazy-image-source
-        src={src}
+        src={localSrc}
         alt={alt}
         width={width}
         height={height}

@@ -1,6 +1,7 @@
 import type { HsrCharacter } from "../../schemas/datasets.ts";
 import { normalizeElement } from "../../services/character-list.ts";
 import { HSR_ELEMENT_LABELS, HSR_LABELS, HSR_PATH_LABELS, type HsrLabels } from "./i18n.ts";
+import { toPortraitSrc } from "./portrait.ts";
 
 const FALLBACK_ICON = "/fallbacks/icon.svg";
 
@@ -8,6 +9,8 @@ export interface HsrCharacterDetail {
     id: number;
     name: string;
     icon: string;
+    /** Dataset icon, for characters without an `icon` portrait yet. */
+    fallbackIcon: string;
     element: string;
     path: string;
     rarity: number;
@@ -41,7 +44,8 @@ export function toCharacterDetail(char: HsrCharacter): HsrCharacterDetail {
     return {
         id: char.id,
         name: char.name.trim() || labels.unknownCharacter,
-        icon: char.icon || FALLBACK_ICON,
+        icon: toPortraitSrc(char),
+        fallbackIcon: char.icon || FALLBACK_ICON,
         element:
             (HSR_ELEMENT_LABELS as Record<string, string>)[element] ??
             (capitalize(element) || labels.unknownElement),

@@ -15,10 +15,9 @@ import type { CharacterSummary } from "@/types";
 interface Props {
     game: Game;
     characters: CharacterSummary[];
-    imageOrigin?: string;
 }
 
-const { game, characters, imageOrigin } = Astro.props;
+const { game, characters } = Astro.props;
 const { copy } = game;
 
 const view = getCharacterListView(characters, Astro.url, {
@@ -27,9 +26,12 @@ const view = getCharacterListView(characters, Astro.url, {
     elementOrder: game.elements,
 });
 const visibleCharacters = new Set(view.items);
+// First rows of this page: the portraits the user is waiting for, so they don't wait for layout
+// (lazy) or share bandwidth evenly with the ones below the fold.
+const priorityCharacters = new Set(view.items.slice(0, 12));
 ---
 
-<Layout title={copy.listTitle} imageOrigin={imageOrigin}>
+<Layout title={copy.listTitle}>
     <Content>
         <h1 class="text-heading-page mb-1 text-xl">{copy.listHeading}</h1>
         <p class="text-muted-body mb-5 max-w-2xl">{copy.listDescription}</p>
@@ -56,7 +58,7 @@ const visibleCharacters = new Set(view.items);
                                 data-name={item.name}
                                 hidden={!visibleCharacters.has(item)}
                             >
-                                <CardCharacter {game} char={item} />
+                                <CardCharacter {game} char={item} priority={priorityCharacters.has(item)} />
                             </div>
                         ))}
                     </div>
