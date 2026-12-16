@@ -1,9 +1,9 @@
 {
   "memory_of_chaos": {
-    "has_data": true,
-    "total_stars": 36,
-    "max_floor": "Survival of the Fittest (XII)",
-    "total_battles": 3
+    "has_data": false,
+    "total_stars": 0,
+    "max_floor": "",
+    "total_battles": 0
   },
   "pure_fiction": {
     "has_data": true,
@@ -25,8 +25,8 @@
   },
   "diary": {
     "month": 12,
-    "current_hcoin": 4611,
-    "current_rails_pass": 11,
+    "current_hcoin": 6086,
+    "current_rails_pass": 12,
     "last_hcoin": 9461,
     "last_rails_pass": 69
   }
