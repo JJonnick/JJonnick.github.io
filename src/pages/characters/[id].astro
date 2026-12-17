@@ -4,7 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import Stars from "@/components/Stars.astro";
 import LazyImage from "@/components/LazyImage.astro";
 import CharacterNav from "@/components/CharacterNav.astro";
-import { Gauge, Sparkles, Heart, Swords } from "@lucide/astro";
+import StatsList from "@/components/StatsList.astro";
 import { genshin } from "@/games";
 import { toCharacterDetail } from "@/games/genshin/detail";
 import { getCharacterNeighbors } from "@/services/character-list";
@@ -28,11 +28,6 @@ export function getStaticPaths() {
 
 const detail = toCharacterDetail(Astro.props.char, genshin);
 const { id, name, icon, element, elementIcon, rarity } = detail;
-const STAT_ICONS = { level: Gauge, constellation: Sparkles, friendship: Heart, weapon: Swords };
-const statItems = detail.stats.map((stat) => ({ ...stat, Icon: STAT_ICONS[stat.key] }));
-const statCardClass = "surface-panel p-3";
-const statLabelClass = "text-muted-body text-xs";
-const statValueClass = "text-lg font-semibold text-slate-900 dark:text-slate-100";
 ---
 
 <Layout title={name}>
@@ -71,15 +66,7 @@ const statValueClass = "text-lg font-semibold text-slate-900 dark:text-slate-100
                 <Stars quantity={rarity} />
             </header>
 
-            <section class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {statItems.map((item) => (
-                    <div class={`flex flex-col items-center gap-1 ${statCardClass}`}>
-                        <item.Icon size={20} class="text-slate-600 dark:text-slate-300" />
-                        <span class={statLabelClass}>{item.label}</span>
-                        <span class={statValueClass}>{item.value}</span>
-                    </div>
-                ))}
-            </section>
+            <StatsList rows={detail.stats} />
         </article>
         <CharacterNav game={genshin} {...Astro.props.neighbors} />
     </Content>

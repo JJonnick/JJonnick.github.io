@@ -1,9 +1,7 @@
 ---
-import type { icons } from "@lucide/astro";
 import RowData from "./RowData.astro";
 
 export interface StatRow {
-    icon: keyof typeof icons;
     label: string;
     value: string | number;
 }
@@ -16,10 +14,6 @@ interface Props {
 const { rows, class: className = "" } = Astro.props;
 ---
 
-<section class={`surface-panel space-y-2 p-4 text-[15px] ${className}`}>
-    {
-        rows.map((row) => (
-            <RowData icon={row.icon} label={row.label} value={row.value} variant="plain" />
-        ))
-    }
+<section class={`surface-panel divide-y divide-slate-200 px-4 text-[15px] dark:divide-white/8 ${className}`}>
+    {rows.map((row) => <RowData label={row.label} value={row.value} />)}
 </section>

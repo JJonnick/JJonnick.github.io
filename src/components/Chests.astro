@@ -17,7 +17,7 @@ interface Props {
 const { common, exquisite, precious, luxurious, remarkable } = Astro.props;
 ---
 
-<div class="grid gap-4 sm:grid-cols-2">
+<div class="surface-panel grid divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 dark:divide-white/8">
     <Chest quantity={common} image={commonChestImg} label="Cofre común" />
     <Chest
         quantity={exquisite}

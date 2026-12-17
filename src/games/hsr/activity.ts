@@ -20,12 +20,11 @@ const ENDGAME_MODES = [
 ] as const;
 
 function challengeRows(challenge: HsrChallenge | null): StatRow[] {
-    if (!challenge?.has_data)
-        return [{ icon: "CircleOff", value: "Sin datos", label: "Periodo actual" }];
+    if (!challenge?.has_data) return [{ value: "Sin datos", label: "Periodo actual" }];
     return [
-        { icon: "Star", value: challenge.total_stars, label: "Estrellas" },
-        { icon: "Trophy", value: challenge.max_floor || "-", label: "Mejor nivel" },
-        { icon: "Swords", value: challenge.total_battles, label: "Combates" },
+        { value: challenge.total_stars, label: "Estrellas" },
+        { value: challenge.max_floor || "-", label: "Mejor nivel" },
+        { value: challenge.total_battles, label: "Combates" },
     ];
 }
 
@@ -49,22 +48,18 @@ export function toActivityView(activity: HsrActivity): ActivityView {
             title: "Universo Simulado",
             rows: [
                 {
-                    icon: "Flag",
                     value: universe.finish_cnt,
                     label: "Partidas completadas esta semana",
                 },
                 {
-                    icon: "Sparkles",
                     value: universe.unlocked_buff_num,
                     label: "Bendiciones desbloqueadas",
                 },
                 {
-                    icon: "Gem",
                     value: universe.unlocked_miracle_num,
                     label: "Objetos raros desbloqueados",
                 },
                 {
-                    icon: "Zap",
                     value: universe.unlocked_skill_points,
                     label: "Puntos de habilidad",
                 },
@@ -73,15 +68,13 @@ export function toActivityView(activity: HsrActivity): ActivityView {
         diary: diary && {
             title: `Ingresos de ${monthName(diary.month).toLowerCase()}`,
             rows: [
-                { icon: "Gem", value: diary.current_hcoin, label: "Jade Estelar este mes" },
-                { icon: "TicketPlus", value: diary.current_rails_pass, label: "Pases este mes" },
+                { value: diary.current_hcoin, label: "Jade Estelar este mes" },
+                { value: diary.current_rails_pass, label: "Pases este mes" },
                 {
-                    icon: "CalendarClock",
                     value: diary.last_hcoin,
                     label: "Jade Estelar el mes pasado",
                 },
                 {
-                    icon: "CalendarClock",
                     value: diary.last_rails_pass,
                     label: "Pases el mes pasado",
                 },
