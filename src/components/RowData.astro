@@ -1,34 +1,16 @@
 ---
-import type { icons } from "@lucide/astro";
-import LucideIcon from "./LucideIcon.astro";
 import CounterNumber from "./CounterNumber.astro";
 
 interface Props {
-    icon: keyof typeof icons;
-    label?: string;
     value: string | number;
-    variant?: "card" | "plain";
+    label: string;
 }
 
-const { icon, value, label, variant = "card" } = Astro.props;
-const labelText = label ?? "Dato";
-const containerClass =
-    variant === "plain"
-        ? "flex items-center justify-between gap-3 px-1 py-2"
-        : "flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/90 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/40";
+const { value, label } = Astro.props;
 ---
 
-<div class={containerClass}>
-    <div class="flex min-w-0 items-center gap-2">
-        <span
-            class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-200/85 text-slate-700 dark:bg-slate-700/50 dark:text-slate-100"
-        >
-            <LucideIcon name={icon} size={16} />
-        </span>
-        <span class="text-sm leading-snug text-slate-700 dark:text-slate-200"
-            >{labelText}</span
-        >
-    </div>
+<div class="flex items-center justify-between gap-3 py-2">
+    <span class="text-sm leading-snug text-slate-700 dark:text-slate-200">{label}</span>
 
     {
         typeof value === "number" ? (

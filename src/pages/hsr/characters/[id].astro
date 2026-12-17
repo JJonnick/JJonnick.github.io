@@ -4,7 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 import Stars from "@/components/Stars.astro";
 import LazyImage from "@/components/LazyImage.astro";
 import CharacterNav from "@/components/CharacterNav.astro";
-import RowData from "@/components/RowData.astro";
+import StatsList from "@/components/StatsList.astro";
 import { Star } from "@lucide/astro";
 import { hsr } from "@/games";
 import { toCharacterDetail } from "@/games/hsr/detail";
@@ -64,32 +64,14 @@ const { lightCone, memosprite, labels } = detail;
                 <Stars quantity={detail.rarity} />
             </header>
 
-            <section class="surface-panel space-y-2 p-4 text-[15px]">
-                <RowData
-                    icon="Gauge"
-                    value={detail.levelText}
-                    label={labels.level}
-                    variant="plain"
-                />
-                <RowData
-                    icon="Sparkles"
-                    value={`E${detail.rankText}`}
-                    label={labels.eidolon}
-                    variant="plain"
-                />
-                <RowData
-                    icon="Map"
-                    value={detail.path}
-                    label={labels.path}
-                    variant="plain"
-                />
-                <RowData
-                    icon="Swords"
-                    value={`${labels.level} ${lightCone.levelText}`}
-                    label={labels.lightCone}
-                    variant="plain"
-                />
-            </section>
+            <StatsList
+                rows={[
+                    { label: labels.level, value: detail.levelText },
+                    { label: labels.eidolon, value: `E${detail.rankText}` },
+                    { label: labels.path, value: detail.path },
+                    { label: labels.lightCone, value: `${labels.level} ${lightCone.levelText}` },
+                ]}
+            />
 
             <section class="surface-panel p-4">
                 <p class="text-muted-body text-sm">

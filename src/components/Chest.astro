@@ -12,15 +12,9 @@ interface Props {
 const { quantity, image, label } = Astro.props;
 ---
 
-<article
-    class="surface-panel surface-lift-soft group p-5 shadow-[0_8px_20px_-20px_rgba(30,41,59,0.4)]"
->
-    <div class="flex items-center justify-between gap-4">
+<article class="flex items-center justify-between gap-4 p-5">
         <div class="space-y-1">
-            <span
-                class="block text-xs font-medium uppercase tracking-[0.13em] text-slate-700 dark:text-slate-200"
-                >{label}</span
-            >
+            <span class="text-label block">{label}</span>
             <CounterNumber
                 value={quantity}
                 class="text-3xl font-extrabold text-slate-900 dark:text-slate-50 tabular-nums"
@@ -34,7 +28,5 @@ const { quantity, image, label } = Astro.props;
             densities={[1, 2]}
             alt=""
             aria-hidden="true"
-            class="surface-media-pop"
         />
-    </div>
 </article>

@@ -12,9 +12,7 @@ interface Props {
 const { quantity, image, label } = Astro.props;
 ---
 
-<article
-    class="surface-panel surface-lift-soft group flex flex-col items-center justify-center gap-2 p-4 shadow-[0_8px_18px_-18px_rgba(30,41,59,0.4)]"
->
+<article class="flex flex-col items-center justify-center gap-2 p-4">
     <Image
         src={image}
         height={80}
@@ -22,12 +20,8 @@ const { quantity, image, label } = Astro.props;
         densities={[1, 2]}
         alt=""
         aria-hidden="true"
-        class="surface-media-pop"
     />
-    <span
-        class="text-xs font-medium uppercase tracking-[0.12em] text-slate-700 dark:text-slate-200"
-        >{label}</span
-    >
+    <span class="text-label">{label}</span>
     <CounterNumber
         value={quantity}
         class="text-2xl font-extrabold text-slate-900 dark:text-slate-50 tabular-nums"

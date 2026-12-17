@@ -13,18 +13,16 @@ const stats = account.stats;
 const nickname = account.nickname?.trim() || "Trailblazer";
 const level = toSafeNumber(account.level);
 const summaryRows: StatRow[] = [
-    { icon: "User", value: nickname, label: "Jugador" },
-    { icon: "Star", value: level, label: "Nivel" },
-    { icon: "Calendar", value: toSafeNumber(stats?.active_days), label: "Días activos" },
-    { icon: "Award", value: toSafeNumber(stats?.achievement_num), label: "Logros" },
-    { icon: "Users", value: toSafeNumber(stats?.avatar_num), label: "Personajes" },
-    { icon: "Package", value: toSafeNumber(stats?.chest_num), label: "Cofres" },
+    { value: level, label: "Nivel" },
+    { value: toSafeNumber(stats?.active_days), label: "Días activos" },
+    { value: toSafeNumber(stats?.achievement_num), label: "Logros" },
+    { value: toSafeNumber(stats?.avatar_num), label: "Personajes" },
+    { value: toSafeNumber(stats?.chest_num), label: "Cofres" },
     {
-        icon: "Map",
         value: toSafeNumber(stats?.dreamscape_pass_sticker),
         label: "Pegatinas del Pase Onírico",
     },
-    { icon: "Shell", value: stats?.abyss_process || "-", label: "Progreso de abismo" },
+    { value: stats?.abyss_process || "-", label: "Progreso de abismo" },
 ];
 const progressGroups = [activity.simulatedUniverse, activity.diary].filter(
     (group) => group !== null,
@@ -36,10 +34,6 @@ const progressGroups = [activity.simulatedUniverse, activity.diary].filter(
         <h1 class="text-heading-page wrap-break-word">
             {nickname}, así va tu cuenta de Honkai: Star Rail
         </h1>
-        <p class="text-muted-body mt-2 max-w-2xl">
-            Revisa tu progreso general en una sola vista.
-        </p>
-
         <StatsList rows={summaryRows} class="mt-5" />
 
         <section class="mt-8 space-y-3">
