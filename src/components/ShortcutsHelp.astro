@@ -24,7 +24,7 @@ const navigation = [
         {
             SHORTCUTS.map((shortcut) => (
                 <div class="flex items-center justify-between gap-4">
-                    <dt class="text-slate-600 dark:text-slate-300">{shortcut.label}</dt>
+                    <dt class="text-slate-800 dark:text-slate-200">{shortcut.label}</dt>
                     <dd><Kbd shortcut={shortcut.id} /></dd>
                 </div>
             ))
@@ -32,7 +32,7 @@ const navigation = [
         {
             navigation.map((item) => (
                 <div class="flex items-center justify-between gap-4">
-                    <dt class="text-slate-600 dark:text-slate-300">{item.label}</dt>
+                    <dt class="text-slate-800 dark:text-slate-200">{item.label}</dt>
                     <dd><Kbd keys={item.keys} /></dd>
                 </div>
             ))

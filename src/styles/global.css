@@ -29,19 +29,19 @@
     }
 
     .text-muted-body {
-        @apply text-sm text-slate-600 dark:text-slate-300;
+        @apply text-sm text-slate-800 dark:text-slate-200;
     }
 
     .ui-control {
         @apply inline-flex h-9 items-center gap-1.5 rounded-lg px-3 pointer-coarse:h-11 text-sm font-medium whitespace-nowrap select-none;
         @apply transition-[background-color,color,box-shadow,transform] duration-150 ease-out-strong;
         @apply active:scale-[0.97] motion-reduce:active:scale-100;
-        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-100 dark:focus-visible:ring-offset-slate-950;
+        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 dark:focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-100 dark:focus-visible:ring-offset-slate-950;
     }
 
     .ui-control-idle {
-        @apply text-slate-600 hover:bg-slate-900/5 hover:text-slate-900;
-        @apply dark:text-slate-400 dark:hover:bg-white/8 dark:hover:text-slate-100;
+        @apply text-slate-800 hover:bg-slate-900/5 hover:text-slate-950;
+        @apply dark:text-slate-200 dark:hover:bg-white/8 dark:hover:text-slate-100;
     }
 
     .ui-control-active {
@@ -65,7 +65,7 @@
     }
 
     .ui-segmented {
-        @apply inline-flex flex-wrap items-center gap-0.5 rounded-xl bg-slate-200/60 p-0.5;
+        @apply inline-flex flex-wrap items-center gap-0.5 rounded-xl bg-slate-200/30 p-0.5;
         @apply dark:bg-slate-900 dark:ring-1 dark:ring-white/5;
     }
 
@@ -124,7 +124,7 @@
         @apply dark:border-white/8 dark:bg-slate-900 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.04)];
         @apply hover:bg-slate-50 active:bg-slate-100;
         @apply dark:hover:bg-slate-800 dark:active:bg-slate-700;
-        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-100 dark:focus-visible:ring-offset-slate-900;
+        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 dark:focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-100 dark:focus-visible:ring-offset-slate-900;
     }
 
     .surface-lift-soft {
