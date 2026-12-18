@@ -6,13 +6,7 @@
  * match on `event.code` so Option+letter on macOS and non-US layouts still work.
  */
 export type ShortcutId =
-    | "search"
-    | "help"
-    | "theme"
-    | "gameMenu"
-    | "prevPage"
-    | "nextPage"
-    | "back";
+    "search" | "help" | "theme" | "gameMenu" | "prevPage" | "nextPage" | "back";
 
 export interface KeyCombo {
     /** `KeyboardEvent.code`, e.g. `KeyK` or `ArrowLeft`. */
