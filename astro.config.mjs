@@ -18,9 +18,16 @@ export default defineConfig({
     fonts: [
         {
             provider: fontProviders.fontsource(),
-            name: "Quicksand",
-            cssVariable: "--font-quicksand",
-            weights: [300, 400, 500, 600, 700],
+            name: "Urbanist",
+            cssVariable: "--font-urbanist",
+            weights: [600, 700, 800],
+            styles: ["normal"],
+        },
+        {
+            provider: fontProviders.fontsource(),
+            name: "Inter",
+            cssVariable: "--font-inter",
+            weights: [400, 500, 600],
             styles: ["normal"],
         },
     ],
