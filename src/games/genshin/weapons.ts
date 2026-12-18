@@ -5,3 +5,8 @@ export const GENSHIN_WEAPON_TYPE_LABELS: Record<number, string> = {
     12: "Arco",
     13: "Lanza",
 };
+
+/** Weapon type as shown to users, or undefined when the type is not known. */
+export function toWeaponLabel(type: number): string | undefined {
+    return GENSHIN_WEAPON_TYPE_LABELS[type];
+}

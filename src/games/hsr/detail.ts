@@ -1,6 +1,6 @@
 import type { HsrCharacter } from "../../schemas/datasets.ts";
 import { normalizeElement } from "../../services/character-list.ts";
-import { HSR_ELEMENT_LABELS, HSR_LABELS, HSR_PATH_LABELS, type HsrLabels } from "./i18n.ts";
+import { HSR_ELEMENT_LABELS, HSR_LABELS, type HsrLabels, toPathLabel } from "./i18n.ts";
 import { toPortraitSrc } from "./portrait.ts";
 
 const FALLBACK_ICON = "/fallbacks/icon.svg";
@@ -49,10 +49,7 @@ export function toCharacterDetail(char: HsrCharacter): HsrCharacterDetail {
         element:
             (HSR_ELEMENT_LABELS as Record<string, string>)[element] ??
             (capitalize(element) || labels.unknownElement),
-        path:
-            typeof char.path === "number"
-                ? (HSR_PATH_LABELS[char.path] ?? `${labels.pathPrefix} ${char.path}`)
-                : char.path?.trim() || labels.unknownPath,
+        path: toPathLabel(char.path) ?? labels.unknownPath,
         rarity: Math.min(5, Math.max(1, char.rarity || 1)),
         levelText: formatter.format(char.level ?? 0),
         rankText: formatter.format(char.rank ?? 0),

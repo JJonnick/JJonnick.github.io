@@ -217,3 +217,53 @@ test("recognises the page routes of the same Character list, not detail routes",
     }
     assert.equal(isCharacterListPath("/hsr/characters/3", "/hsr/characters", 3), true);
 });
+
+test("filters by trait, normalising its spelling, together with the other filters", () => {
+    const items = [
+        { id: 1, element: "geo", rarity: 5, trait: "Espada" },
+        { id: 2, element: "pyro", rarity: 4, trait: " espada " },
+        { id: 3, element: "pyro", rarity: 4, trait: "Arco" },
+    ];
+    const ids = (path: string) => view(items, path).items.map(({ id }) => id);
+
+    assert.deepEqual(ids("/characters?trait=espada"), [1, 2]);
+    assert.deepEqual(ids("/characters?trait=espada&element=pyro"), [2]);
+    assert.deepEqual(ids("/characters?trait=lanza"), [1, 2, 3]);
+});
+
+test("orders trait options by the given order and appends unknown ones", () => {
+    const items = [
+        { trait: "Vía 9" },
+        { trait: "Arco" },
+        { trait: "Espada" },
+        { trait: "espada" },
+        { trait: undefined },
+    ];
+    const result = getCharacterListView(items, new URL("/characters", BASE), {
+        ...options,
+        traitOrder: ["Espada", "Arco", "Lanza"],
+    });
+
+    assert.deepEqual(result.filters.traitOptions, [
+        { value: "espada", label: "Espada" },
+        { value: "arco", label: "Arco" },
+        { value: "vía 9", label: "Vía 9" },
+    ]);
+});
+
+test("trait URLs reset to the first page and keep other params when no trait is given", () => {
+    const url = new URL("/characters/3?element=fire&trait=arco", BASE);
+
+    assert.equal(
+        getFilteredListUrl(url, "/characters", { element: "fire", rarity: "all", trait: "espada" }),
+        "/characters?element=fire&trait=espada",
+    );
+    assert.equal(
+        getFilteredListUrl(url, "/characters", { element: "fire", rarity: "all", trait: "all" }),
+        "/characters?element=fire",
+    );
+    assert.equal(
+        getFilteredListUrl(url, "/characters", { element: "fire", rarity: "all" }),
+        "/characters?element=fire&trait=arco",
+    );
+});

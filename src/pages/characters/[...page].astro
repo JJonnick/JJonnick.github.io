@@ -1,9 +1,10 @@
 ---
 import CharacterListPage from "@/components/CharacterListPage.astro";
 import { genshin } from "@/games";
+import { toWeaponLabel } from "@/games/genshin/weapons";
 import { loadDataset } from "@/services/dataset-loader";
 import { CHARACTER_PAGE_SIZE } from "@/services/character-list";
-import type { Character } from "@/types";
+import type { CharacterSummary, Character } from "@/types";
 import type { GetStaticPaths } from "astro";
 
 interface Props {
@@ -19,7 +20,10 @@ export const getStaticPaths: GetStaticPaths = ({ paginate }) => {
     });
 };
 
-const { allCharacters } = Astro.props;
+const characters: CharacterSummary[] = Astro.props.allCharacters.map((char) => ({
+    ...char,
+    trait: toWeaponLabel(char.weapon_type),
+}));
 ---
 
-<CharacterListPage game={genshin} characters={allCharacters} />
+<CharacterListPage game={genshin} {characters} />

@@ -1,4 +1,5 @@
 import { type ElementVisual, elementBadgeBg, type Game } from "@/games/game";
+import { GENSHIN_WEAPON_TYPE_LABELS } from "@/games/genshin/weapons";
 
 const GENSHIN_ELEMENTS = ["anemo", "geo", "electro", "dendro", "hydro", "pyro", "cryo"] as const;
 
@@ -40,6 +41,7 @@ export const genshin: Game = {
     elements: GENSHIN_ELEMENTS,
     elementLabels: ELEMENT_LABELS,
     elementVisuals: ELEMENT_VISUALS,
+    trait: { label: "Arma", order: Object.values(GENSHIN_WEAPON_TYPE_LABELS) },
     portrait: {
         width: 120,
         height: 120,

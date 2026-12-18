@@ -1,7 +1,7 @@
 import type { Character } from "../../schemas/datasets.ts";
 import { normalizeElement } from "../../services/character-list.ts";
 import { type Game, getElementIconSrc } from "../game.ts";
-import { GENSHIN_WEAPON_TYPE_LABELS } from "./weapons.ts";
+import { toWeaponLabel } from "./weapons.ts";
 
 const FALLBACK_ICON = "/fallbacks/icon.svg";
 
@@ -36,7 +36,7 @@ export function toCharacterDetail(char: Character, game: Game): GenshinCharacter
             {
                 key: "weapon",
                 label: "Arma",
-                value: GENSHIN_WEAPON_TYPE_LABELS[char.weapon_type] ?? "Desconocido",
+                value: toWeaponLabel(char.weapon_type) ?? "Desconocido",
             },
         ],
     };

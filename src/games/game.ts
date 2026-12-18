@@ -19,6 +19,13 @@ export interface Game {
     elements: readonly string[];
     elementLabels: Record<string, string>;
     elementVisuals: Record<string, ElementVisual>;
+    /** What sets characters apart besides element: weapon type (Genshin) or path (HSR). */
+    trait: {
+        /** Name of the trait, for the filter row ("Arma", "Vía"). */
+        label: string;
+        /** Canonical order of the trait labels, used for filter buttons. */
+        order: readonly string[];
+    };
     portrait: {
         width: number;
         height: number;
