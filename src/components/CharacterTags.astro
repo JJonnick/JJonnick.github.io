@@ -1,0 +1,48 @@
+---
+import ElementIcon from "./ElementIcon.astro";
+import { normalizeElement } from "@/services/character-list";
+import type { Game } from "@/games";
+
+interface Props {
+    game: Game;
+    /** Element as written in the data. */
+    element?: string | undefined;
+    /** Weapon type (Genshin) or path (HSR), as shown to users. */
+    trait?: string | undefined;
+    size?: "sm" | "md";
+    class?: string;
+}
+
+const { game, element, trait, size = "sm", class: className = "" } = Astro.props;
+const key = normalizeElement(element);
+const visual = game.elementVisuals[key];
+const elementLabel = game.elementLabels[key] ?? element?.trim();
+const pill = size === "md" ? "gap-1.5 px-3 py-1 text-sm" : "gap-1 px-2 py-0.5 text-xs";
+const iconSize = size === "md" ? 18 : 14;
+---
+
+<ul class:list={["flex items-center gap-1.5", className]}>
+    {
+        elementLabel && (
+            <li
+                class={`inline-flex items-center rounded-full border border-slate-300 font-medium text-slate-800 dark:border-white/15 dark:text-slate-200 ${pill}`}
+                style={visual && `background: ${visual.badgeBg}`}
+            >
+                {visual && (
+                    <ElementIcon game={game} element={key} size={iconSize} class="shrink-0" />
+                )}
+                {elementLabel}
+            </li>
+        )
+    }
+    {
+        trait && (
+            <li
+                class={`rounded-full border border-slate-300 text-slate-700 dark:border-white/15 dark:text-slate-200 ${pill}`}
+            >
+                {trait}
+            </li>
+        )
+    }
+    <slot />
+</ul>
