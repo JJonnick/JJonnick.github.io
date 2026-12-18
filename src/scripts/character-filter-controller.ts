@@ -43,12 +43,15 @@ interface CharacterFilterWindow extends EventTarget {
     setTimeout(handler: () => void, timeout?: number): unknown;
 }
 
-type FilterKey = "element" | "rarity";
+type FilterKey = "element" | "rarity" | "trait";
 
 const FILTER_ATTRIBUTE: Record<FilterKey, string> = {
     element: "data-filter-element",
     rarity: "data-filter-rarity",
+    trait: "data-filter-trait",
 };
+
+const FILTER_KEYS = Object.keys(FILTER_ATTRIBUTE) as FilterKey[];
 
 function setActive(element: HTMLElement, isActive: boolean) {
     element.classList.toggle("ui-control-active", isActive);
@@ -146,6 +149,7 @@ export function initCharacterFilters(
         card,
         element: card.dataset.element,
         rarity: card.dataset.rarity,
+        trait: card.dataset.trait,
         name: card.dataset.name,
     }));
     const searchInput = filtersBar.querySelector<HTMLInputElement>("[data-filter-search]");
@@ -165,7 +169,7 @@ export function initCharacterFilters(
         for (const { card } of cards) card.hidden = !visibleCards.has(card);
         if (noResults) noResults.hidden = !view.isEmpty;
 
-        for (const key of ["element", "rarity"] as const) {
+        for (const key of FILTER_KEYS) {
             const attribute = FILTER_ATTRIBUTE[key];
             filtersBar.querySelectorAll<HTMLElement>(`[${attribute}]`).forEach((button) => {
                 const isActive = button.getAttribute(attribute) === view.filters[key];
@@ -187,7 +191,7 @@ export function initCharacterFilters(
 
     let view = render();
 
-    for (const key of ["element", "rarity"] as const) {
+    for (const key of FILTER_KEYS) {
         const attribute = FILTER_ATTRIBUTE[key];
         filtersBar.querySelectorAll<HTMLElement>(`[${attribute}]`).forEach((button) => {
             const onClick = () => {

@@ -4,4 +4,6 @@ export interface CharacterSummary {
     name: string;
     element?: string;
     rarity?: number;
+    /** Weapon type (Genshin) or path (HSR), as shown to users. */
+    trait?: string;
 }

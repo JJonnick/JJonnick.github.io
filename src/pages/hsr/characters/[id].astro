@@ -4,7 +4,9 @@ import Layout from "@/layouts/Layout.astro";
 import Stars from "@/components/Stars.astro";
 import LazyImage from "@/components/LazyImage.astro";
 import CharacterNav from "@/components/CharacterNav.astro";
-import StatsList from "@/components/StatsList.astro";
+import KpiStrip from "@/components/KpiStrip.astro";
+import CharacterTags from "@/components/CharacterTags.astro";
+import { rarityRingClass } from "@/utils/rarity";
 import { Star } from "@lucide/astro";
 import { hsr } from "@/games";
 import { toCharacterDetail } from "@/games/hsr/detail";
@@ -33,50 +35,61 @@ const { lightCone, memosprite, labels } = detail;
 
 <Layout title={detail.name}>
     <Content>
-        <article class="mx-auto w-full max-w-4xl space-y-5">
-            <header
-                class="surface-panel flex flex-col items-center gap-3 p-5 text-center dark:text-slate-100"
-            >
-                <LazyImage
-                    transitionName={`char-icon-${detail.id}`}
-                    class="rounded-2xl bg-slate-100 p-1 ring-1 ring-slate-300 dark:bg-slate-800 dark:ring-slate-700"
-                    src={detail.icon}
-                    fallbackSrc={detail.fallbackIcon}
-                    alt={`${detail.name} ${labels.avatarSuffix}`}
-                    width={120}
-                    height={120}
-                    loading="eager"
-                />
-
+        <article class="mx-auto w-full max-w-4xl space-y-10">
+            <div class="grid gap-8 sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center">
                 <div class="flex flex-col items-center gap-1">
-                    <h1
-                        class="text-heading-page"
-                        data-named-transition
-                        style={`--transition-name: char-name-${detail.id}`}
-                    >
-                        {detail.name}
-                    </h1>
-                    <p class="text-muted-body text-sm">
-                        {detail.element}
-                    </p>
+                    <LazyImage
+                        transitionName={`char-icon-${detail.id}`}
+                        class={`rounded-2xl bg-slate-100 ring-4 dark:bg-slate-800 ${rarityRingClass(detail.rarity)}`}
+                        src={detail.icon}
+                        fallbackSrc={detail.fallbackIcon}
+                        alt={`${detail.name} ${labels.avatarSuffix}`}
+                        width={200}
+                        height={200}
+                        loading="eager"
+                    />
+                    <Stars quantity={detail.rarity} />
                 </div>
 
-                <Stars quantity={detail.rarity} />
-            </header>
+                <div class="min-w-0 space-y-6">
+                    <header class="space-y-3">
+                        <h1
+                            class="text-heading-page text-4xl wrap-break-word"
+                            data-named-transition
+                            style={`--transition-name: char-name-${detail.id}`}
+                        >
+                            {detail.name}
+                        </h1>
+                        <CharacterTags
+                            game={hsr}
+                            element={Astro.props.char.element}
+                            trait={detail.path}
+                            size="md"
+                            class="flex-wrap"
+                        >
+                            <li
+                                class="rounded-full border border-slate-300 px-3 py-1 text-sm text-slate-700 dark:border-white/15 dark:text-slate-200"
+                            >
+                                {detail.rarity}★
+                            </li>
+                        </CharacterTags>
+                    </header>
 
-            <StatsList
-                rows={[
-                    { label: labels.level, value: detail.levelText },
-                    { label: labels.eidolon, value: `E${detail.rankText}` },
-                    { label: labels.path, value: detail.path },
-                    { label: labels.lightCone, value: `${labels.level} ${lightCone.levelText}` },
-                ]}
-            />
+                    <KpiStrip
+                        items={[
+                            { label: labels.level, value: detail.levelText },
+                            { label: labels.eidolon, value: `E${detail.rankText}` },
+                            {
+                                label: labels.lightCone,
+                                value: `${labels.level} ${lightCone.levelText}`,
+                            },
+                        ]}
+                    />
+                </div>
+            </div>
 
-            <section class="surface-panel p-4">
-                <p class="text-muted-body text-sm">
-                    {labels.equippedLightCone}
-                </p>
+            <section class="space-y-3">
+                <h2 class="text-heading-section">{labels.equippedLightCone}</h2>
                 <div
                     class="mt-2 flex flex-col items-start gap-3 sm:flex-row sm:items-center"
                 >
@@ -123,10 +136,8 @@ const { lightCone, memosprite, labels } = detail;
 
             {
                 memosprite && (
-                    <section class="surface-panel p-4">
-                        <p class="text-muted-body text-sm">
-                            {labels.memosprite}
-                        </p>
+                    <section class="space-y-3">
+                        <h2 class="text-heading-section">{labels.memosprite}</h2>
                         <div class="mt-2 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
                             <LazyImage
                                 class="h-12 w-12 shrink-0 rounded-lg bg-slate-100 p-1 ring-1 ring-slate-300 dark:bg-slate-800 dark:ring-slate-700"

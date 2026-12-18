@@ -1,6 +1,7 @@
 ---
 import Content from "@/layouts/Content.astro";
 import Layout from "@/layouts/Layout.astro";
+import KpiStrip, { type Kpi } from "@/components/KpiStrip.astro";
 import StatsList, { type StatRow } from "@/components/StatsList.astro";
 import { toActivityView } from "@/games/hsr/activity";
 import { loadDataset } from "@/services/dataset-loader";
@@ -12,11 +13,13 @@ const activity = toActivityView(loadDataset("hsr", "activity"));
 const stats = account.stats;
 const nickname = account.nickname?.trim() || "Trailblazer";
 const level = toSafeNumber(account.level);
-const summaryRows: StatRow[] = [
+const kpis: Kpi[] = [
     { value: level, label: "Nivel" },
     { value: toSafeNumber(stats?.active_days), label: "Días activos" },
     { value: toSafeNumber(stats?.achievement_num), label: "Logros" },
     { value: toSafeNumber(stats?.avatar_num), label: "Personajes" },
+];
+const summaryRows: StatRow[] = [
     { value: toSafeNumber(stats?.chest_num), label: "Cofres" },
     {
         value: toSafeNumber(stats?.dreamscape_pass_sticker),
@@ -34,15 +37,16 @@ const progressGroups = [activity.simulatedUniverse, activity.diary].filter(
         <h1 class="text-heading-page wrap-break-word">
             {nickname}, así va tu cuenta de Honkai: Star Rail
         </h1>
-        <StatsList rows={summaryRows} class="mt-5" />
+        <KpiStrip items={kpis} class="mt-5" />
+        <StatsList rows={summaryRows} class="mt-6 max-w-xl" />
 
-        <section class="mt-8 space-y-3">
+        <section class="mt-10">
             <h2 class="text-heading-section">Contenido endgame</h2>
-            <div class="grid gap-4 md:grid-cols-3">
+            <div class="mt-4 grid gap-6 md:grid-cols-3">
                 {
                     activity.endgame.map((group) => (
                         <div class="space-y-2">
-                            <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                            <h3 class="font-display text-base font-bold text-slate-900 dark:text-slate-100">
                                 {group.title}
                             </h3>
                             <StatsList rows={group.rows} />
@@ -54,9 +58,9 @@ const progressGroups = [activity.simulatedUniverse, activity.diary].filter(
 
         {
             progressGroups.length > 0 && (
-                <div class="mt-8 grid gap-6 md:grid-cols-2">
+                <div class="mt-10 grid gap-10 md:grid-cols-2">
                     {progressGroups.map((group) => (
-                        <section class="space-y-3">
+                        <section class="space-y-4">
                             <h2 class="text-heading-section">{group.title}</h2>
                             <StatsList rows={group.rows} />
                         </section>

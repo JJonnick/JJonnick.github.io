@@ -27,8 +27,9 @@ test("formats stats and resolves the element icon", () => {
     assert.equal(detail.element, "Pyro");
     assert.deepEqual(
         detail.stats.map(({ value }) => value),
-        ["90", "C1", "10", "Lanza"],
+        ["90", "C1", "10"],
     );
+    assert.equal(detail.weapon, "Lanza");
 });
 
 test("falls back for blank names, unknown elements and weapons", () => {
@@ -42,5 +43,5 @@ test("falls back for blank names, unknown elements and weapons", () => {
     assert.equal(detail.element, "Elemento desconocido");
     assert.equal(detail.elementIcon, "/fallbacks/icon.svg");
     assert.equal(detail.rarity, 1);
-    assert.equal(detail.stats.at(-1)?.value, "Desconocido");
+    assert.equal(detail.weapon, "Desconocido");
 });

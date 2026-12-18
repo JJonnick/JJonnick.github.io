@@ -10,7 +10,6 @@ export type ShortcutId =
     | "help"
     | "theme"
     | "gameMenu"
-    | "sidebar"
     | "prevPage"
     | "nextPage"
     | "back";
@@ -50,12 +49,6 @@ export const SHORTCUTS: readonly Shortcut[] = [
         id: "gameMenu",
         combo: { code: "KeyG", alt: true },
         label: "Cambiar de juego",
-        whileTyping: true,
-    },
-    {
-        id: "sidebar",
-        combo: { code: "KeyB", alt: true },
-        label: "Mostrar u ocultar el menú lateral",
         whileTyping: true,
     },
     {

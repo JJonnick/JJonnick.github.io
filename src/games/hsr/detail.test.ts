@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { toCharacterDetail } from "./detail.ts";
+import { toPathLabel } from "./i18n.ts";
 
 const character = {
     id: 1005,
@@ -62,4 +63,12 @@ test("keeps memosprite data with fallbacks", () => {
     const detail = toCharacterDetail({ ...character, memosprite: { icon: "m.png" } });
 
     assert.deepEqual(detail.memosprite, { name: "Memosprite", icon: "m.png" });
+});
+
+test("labels paths from numbers or text, and leaves a missing one empty", () => {
+    assert.equal(toPathLabel(5), "Nihilidad");
+    assert.equal(toPathLabel(99), "Vía 99");
+    assert.equal(toPathLabel(" Armonía "), "Armonía");
+    assert.equal(toPathLabel(undefined), undefined);
+    assert.equal(toPathLabel("  "), undefined);
 });

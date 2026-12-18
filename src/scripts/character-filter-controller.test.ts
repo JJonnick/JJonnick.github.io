@@ -323,3 +323,36 @@ test("back/forward to another route, such as a Character detail, is left to the 
     assert.equal(traverse.usedDefaultLoader, true);
     assert.equal(traverse.usedDefaultSwap, true);
 });
+
+test("trait buttons filter the cards and are pressed from the URL", () => {
+    const window = new Window({ url: "https://example.test/characters" });
+    const document = window.document;
+    document.body.innerHTML = `
+        <div id="character-filters" data-base-path="/characters" data-page-size="24">
+            <button type="button" data-filter-trait="all">Todas</button>
+            <button type="button" data-filter-trait="espada">Espada</button>
+            <button type="button" data-filter-trait="arco">Arco</button>
+        </div>
+        <div id="character-grid">
+            <article data-filter-card data-trait="espada">A</article>
+            <article data-filter-card data-trait="arco">B</article>
+            <article data-filter-card data-trait="espada">C</article>
+        </div>
+        <p id="no-results" hidden>No hay resultados</p>
+    `;
+
+    initCharacterFilters(
+        document as unknown as globalThis.Document,
+        window as unknown as Parameters<typeof initCharacterFilters>[1],
+    );
+    document.querySelector<HTMLButtonElement>('[data-filter-trait="espada"]')?.click();
+
+    assert.equal(window.location.search, "?trait=espada");
+    assert.deepEqual(visibleCards(document), ["A", "C"]);
+    assert.ok(isPressed(document, '[data-filter-trait="espada"]'));
+
+    document.querySelector<HTMLButtonElement>('[data-filter-trait="all"]')?.click();
+
+    assert.equal(window.location.search, "");
+    assert.deepEqual(visibleCards(document), ["A", "B", "C"]);
+});

@@ -8,6 +8,7 @@ import {
     CHARACTER_PAGE_SIZE,
     getCharacterListView,
     normalizeElement,
+    normalizeTrait,
 } from "@/services/character-list";
 import type { Game } from "@/games";
 import type { CharacterSummary } from "@/types";
@@ -24,6 +25,7 @@ const view = getCharacterListView(characters, Astro.url, {
     basePath: game.charactersPath,
     pageSize: CHARACTER_PAGE_SIZE,
     elementOrder: game.elements,
+    traitOrder: game.trait.order,
 });
 const visibleCharacters = new Set(view.items);
 // First rows of this page: the portraits the user is waiting for, so they don't wait for layout
@@ -33,7 +35,7 @@ const priorityCharacters = new Set(view.items.slice(0, 12));
 
 <Layout title={copy.listTitle}>
     <Content>
-        <h1 class="text-heading-page mb-1 text-xl">{copy.listHeading}</h1>
+        <h1 class="text-heading-page mb-1">{copy.listHeading}</h1>
         <p class="text-muted-body mb-5 max-w-2xl">{copy.listDescription}</p>
 
         {
@@ -48,13 +50,14 @@ const priorityCharacters = new Set(view.items.slice(0, 12));
                     <div
                         id="character-grid"
                         data-arrow-nav="grid"
-                        class="grid w-full grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"
+                        class="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6"
                     >
                         {characters.map((item) => (
                             <div
                                 data-filter-card
                                 data-element={normalizeElement(item.element)}
                                 data-rarity={item.rarity ?? ""}
+                                data-trait={normalizeTrait(item.trait)}
                                 data-name={item.name}
                                 hidden={!visibleCharacters.has(item)}
                             >

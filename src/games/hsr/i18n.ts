@@ -49,6 +49,13 @@ export const HSR_PATH_LABELS: Record<number, string> = {
     8: "Reminiscencia",
 };
 
+/** Path as shown to users, or undefined when the dataset has none. */
+export function toPathLabel(path: string | number | undefined): string | undefined {
+    if (typeof path === "number")
+        return HSR_PATH_LABELS[path] ?? `${HSR_LABELS.pathPrefix} ${path}`;
+    return path?.trim() || undefined;
+}
+
 export const HSR_ELEMENT_LABELS: Record<HsrElement, string> = {
     fire: "Fuego",
     ice: "Hielo",

@@ -1,11 +1,11 @@
 import type { Character } from "../../schemas/datasets.ts";
 import { normalizeElement } from "../../services/character-list.ts";
 import { type Game, getElementIconSrc } from "../game.ts";
-import { GENSHIN_WEAPON_TYPE_LABELS } from "./weapons.ts";
+import { toWeaponLabel } from "./weapons.ts";
 
 const FALLBACK_ICON = "/fallbacks/icon.svg";
 
-export type GenshinStatKey = "level" | "constellation" | "friendship" | "weapon";
+export type GenshinStatKey = "level" | "constellation" | "friendship";
 
 export interface GenshinCharacterDetail {
     id: number;
@@ -14,6 +14,8 @@ export interface GenshinCharacterDetail {
     /** Element as written in the data, for the icon's alt text. */
     element: string;
     elementIcon: string;
+    /** Weapon type as shown to users. */
+    weapon: string;
     rarity: number;
     stats: { key: GenshinStatKey; label: string; value: string }[];
 }
@@ -28,16 +30,12 @@ export function toCharacterDetail(char: Character, game: Game): GenshinCharacter
         icon: char.icon || FALLBACK_ICON,
         element,
         elementIcon: getElementIconSrc(game, normalizeElement(element)) ?? FALLBACK_ICON,
+        weapon: toWeaponLabel(char.weapon_type) ?? "Desconocido",
         rarity: Math.min(5, Math.max(1, char.rarity)),
         stats: [
             { key: "level", label: "Nivel", value: String(char.level) },
             { key: "constellation", label: "Constelación", value: `C${char.constellation}` },
             { key: "friendship", label: "Amistad", value: String(char.friendship) },
-            {
-                key: "weapon",
-                label: "Arma",
-                value: GENSHIN_WEAPON_TYPE_LABELS[char.weapon_type] ?? "Desconocido",
-            },
         ],
     };
 }

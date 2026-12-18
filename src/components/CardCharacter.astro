@@ -1,8 +1,8 @@
 ---
-import ElementIcon from "./ElementIcon.astro";
+import CharacterTags from "./CharacterTags.astro";
 import LazyImage from "./LazyImage.astro";
 import type { CharacterSummary } from "@/types";
-import { normalizeElement } from "@/services/character-list";
+import { rarityRingClass } from "@/utils/rarity";
 import type { Game } from "@/games";
 
 interface Props {
@@ -19,44 +19,36 @@ const {
     aspectClass: imageAspectRatioClass,
     imageClass,
 } = game.portrait;
-const elementVisual = game.elementVisuals[normalizeElement(char.element)];
+/** Rarity is shown by the ring around the portrait, not by stars. */
+const rarityRing = rarityRingClass(char.rarity);
 ---
 
 <a
   href={href}
-  class="surface-card-interactive group flex h-full flex-col items-center justify-start p-3 sm:p-5"
+  class="surface-card-interactive group flex h-full flex-col items-center justify-start gap-3 p-4"
 >
-  <div class="flex flex-col items-center gap-4">
-    <div class="relative inline-block">
-      <LazyImage
-        transitionName={`char-icon-${char.id}`}
-        class={imageClass}
-        src={game.portrait.toSrc?.(char) ?? char.icon}
-        fallbackSrc={char.icon}
-        alt=""
-        width={imageWidth}
-        height={imageHeight}
-        aspectRatioClass={imageAspectRatioClass}
-        loading={priority ? "eager" : "lazy"}
-      />
-      {
-        elementVisual && (
-          <ElementIcon
-            game={game}
-            element={normalizeElement(char.element)}
-            size={22}
-            style={`background: ${elementVisual.badgeBg}`}
-            class="absolute -right-1.5 -bottom-1.5 rounded-full border border-white/60 p-0.5 dark:border-slate-900/60"
-          />
-        )
-      }
-    </div>
-    <h2
-      class="max-w-full wrap-break-word text-center text-lg font-semibold leading-snug text-slate-900 dark:text-slate-100"
-      data-named-transition
-      style={`--transition-name: char-name-${char.id}`}
-    >
-      {char.name}
-    </h2>
-  </div>
+  <LazyImage
+    transitionName={`char-icon-${char.id}`}
+    class={`${imageClass} ring-2 ${rarityRing}`}
+    src={game.portrait.toSrc?.(char) ?? char.icon}
+    fallbackSrc={char.icon}
+    alt=""
+    width={imageWidth}
+    height={imageHeight}
+    aspectRatioClass={imageAspectRatioClass}
+    loading={priority ? "eager" : "lazy"}
+  />
+  <h2
+    class="font-display max-w-full wrap-break-word text-center text-lg leading-snug font-bold tracking-tight text-slate-900 dark:text-slate-100"
+    data-named-transition
+    style={`--transition-name: char-name-${char.id}`}
+  >
+    {char.name}
+  </h2>
+  <CharacterTags
+    game={game}
+    element={char.element}
+    trait={char.trait}
+    class="flex-col"
+  />
 </a>

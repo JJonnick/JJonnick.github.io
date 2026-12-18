@@ -4,7 +4,9 @@ import Layout from "@/layouts/Layout.astro";
 import Stars from "@/components/Stars.astro";
 import LazyImage from "@/components/LazyImage.astro";
 import CharacterNav from "@/components/CharacterNav.astro";
-import StatsList from "@/components/StatsList.astro";
+import KpiStrip from "@/components/KpiStrip.astro";
+import CharacterTags from "@/components/CharacterTags.astro";
+import { rarityRingClass } from "@/utils/rarity";
 import { genshin } from "@/games";
 import { toCharacterDetail } from "@/games/genshin/detail";
 import { getCharacterNeighbors } from "@/services/character-list";
@@ -27,46 +29,53 @@ export function getStaticPaths() {
 }
 
 const detail = toCharacterDetail(Astro.props.char, genshin);
-const { id, name, icon, element, elementIcon, rarity } = detail;
+const { id, name, icon, element, weapon, rarity } = detail;
 ---
 
 <Layout title={name}>
     <Content>
-        <article class="mx-auto w-full max-w-4xl space-y-5">
-            <header
-                class="surface-panel flex flex-col items-center gap-3 p-5 text-center dark:text-slate-100"
-            >
-                <LazyImage
-                    transitionName={`char-icon-${id}`}
-                    class="rounded-full bg-slate-100 p-1 ring-1 ring-slate-300 dark:bg-slate-800 dark:ring-slate-700"
-                    src={icon}
-                    alt={`${name} avatar`}
-                    width={120}
-                    height={120}
-                    loading="eager"
-                />
-
-                <div class="flex items-center gap-2">
-                    <h1
-                        class="text-heading-page"
-                        data-named-transition
-                        style={`--transition-name: char-name-${id}`}
-                    >
-                        {name}
-                    </h1>
-                    <img
-                        class="rounded-full bg-slate-100 p-1 dark:bg-slate-800"
-                        src={elementIcon}
-                        alt={element}
-                        width={28}
-                        height={28}
+        <article class="mx-auto w-full max-w-4xl">
+            <div class="grid gap-8 sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center">
+                <div class="flex flex-col items-center gap-1">
+                    <LazyImage
+                        transitionName={`char-icon-${id}`}
+                        class={`rounded-full bg-slate-100 ring-4 dark:bg-slate-800 ${rarityRingClass(rarity)}`}
+                        src={icon}
+                        alt={`${name} avatar`}
+                        width={200}
+                        height={200}
+                        loading="eager"
                     />
+                    <Stars quantity={rarity} />
                 </div>
 
-                <Stars quantity={rarity} />
-            </header>
+                <div class="min-w-0 space-y-6">
+                    <header class="space-y-3">
+                        <h1
+                            class="text-heading-page text-4xl wrap-break-word"
+                            data-named-transition
+                            style={`--transition-name: char-name-${id}`}
+                        >
+                            {name}
+                        </h1>
+                        <CharacterTags
+                            game={genshin}
+                            {element}
+                            trait={weapon}
+                            size="md"
+                            class="flex-wrap"
+                        >
+                            <li
+                                class="rounded-full border border-slate-300 px-3 py-1 text-sm text-slate-700 dark:border-white/15 dark:text-slate-200"
+                            >
+                                {rarity}★
+                            </li>
+                        </CharacterTags>
+                    </header>
 
-            <StatsList rows={detail.stats} />
+                    <KpiStrip items={detail.stats} />
+                </div>
+            </div>
         </article>
         <CharacterNav game={genshin} {...Astro.props.neighbors} />
     </Content>

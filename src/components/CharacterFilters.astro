@@ -12,7 +12,8 @@ interface Props {
 }
 
 const { game, filters } = Astro.props;
-const { elementOptions, rarityOptions } = filters;
+const { elementOptions, rarityOptions, traitOptions } = filters;
+const traitName = game.trait.label.toLowerCase();
 const elementLabels: Record<string, string> = game.elementLabels;
 
 const controlClass = (isActive: boolean) =>
@@ -23,9 +24,9 @@ const controlClass = (isActive: boolean) =>
     id="character-filters"
     data-base-path={game.charactersPath}
     data-page-size={CHARACTER_PAGE_SIZE}
-    class="mb-5 flex flex-wrap gap-2"
+    class="mb-6 space-y-4"
 >
-    <form role="search" class="relative w-full sm:w-60" onsubmit="return false">
+    <form role="search" class="relative w-full sm:w-72" onsubmit="return false">
         <label class="sr-only" for="character-search">Buscar personaje por nombre</label>
         <input
             id="character-search"
@@ -54,71 +55,114 @@ const controlClass = (isActive: boolean) =>
             <X size={14} aria-hidden="true" />
         </button>
     </form>
-    {
-        elementOptions.length > 1 && (
-            <div
-                class="ui-segmented"
-                data-arrow-nav
-                role="group"
-                aria-label="Filtrar por elemento"
-            >
-                <button
-                    type="button"
-                    data-filter-element="all"
-                    class={controlClass(filters.element === "all")}
-                    aria-pressed={filters.element === "all"}
-                    aria-controls="character-grid"
-                >
-                    Todos
-                </button>
-                {elementOptions.map((element) => (
-                    <button
-                        type="button"
-                        data-filter-element={element}
-                        class={controlClass(filters.element === element)}
-                        aria-pressed={filters.element === element}
-                        aria-controls="character-grid"
-                        aria-label={`Filtrar por elemento: ${elementLabels[element] ?? element}`}
+    <div class="space-y-2 border-t-2 border-slate-900 pt-4 dark:border-slate-100">
+        {
+            elementOptions.length > 1 && (
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span class="text-label w-16 shrink-0">Elemento</span>
+                    <div
+                        class="ui-segmented"
+                        data-arrow-nav
+                        role="group"
+                        aria-label="Filtrar por elemento"
                     >
-                        <ElementIcon game={game} element={element} size={16} class="shrink-0" />
-                        <span>{elementLabels[element] ?? element}</span>
-                    </button>
-                ))}
-            </div>
-        )
-    }
-    {
-        rarityOptions.length > 1 && (
-            <div
-                class="ui-segmented"
-                data-arrow-nav
-                role="group"
-                aria-label="Filtrar por rareza"
-            >
-                <button
-                    type="button"
-                    data-filter-rarity="all"
-                    class={controlClass(filters.rarity === "all")}
-                    aria-pressed={filters.rarity === "all"}
-                    aria-controls="character-grid"
-                >
-                    Todas
-                </button>
-                {rarityOptions.map((rarity) => (
-                    <button
-                        type="button"
-                        data-filter-rarity={rarity}
-                        class={controlClass(filters.rarity === rarity)}
-                        aria-pressed={filters.rarity === rarity}
-                        aria-controls="character-grid"
-                        aria-label={`Filtrar por rareza: ${rarity} estrellas`}
+                        <button
+                            type="button"
+                            data-filter-element="all"
+                            class={controlClass(filters.element === "all")}
+                            aria-pressed={filters.element === "all"}
+                            aria-controls="character-grid"
+                        >
+                            Todos
+                        </button>
+                        {elementOptions.map((element) => (
+                            <button
+                                type="button"
+                                data-filter-element={element}
+                                class={controlClass(filters.element === element)}
+                                aria-pressed={filters.element === element}
+                                aria-controls="character-grid"
+                                aria-label={`Filtrar por elemento: ${elementLabels[element] ?? element}`}
+                            >
+                                <ElementIcon game={game} element={element} size={16} class="shrink-0" />
+                                <span>{elementLabels[element] ?? element}</span>
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            )
+        }
+        {
+            traitOptions.length > 1 && (
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span class="text-label w-16 shrink-0">{game.trait.label}</span>
+                    <div
+                        class="ui-segmented"
+                        data-arrow-nav
+                        role="group"
+                        aria-label={`Filtrar por ${traitName}`}
                     >
-                        {rarity}★
-                    </button>
-                ))}
-            </div>
-        )
-    }
+                        <button
+                            type="button"
+                            data-filter-trait="all"
+                            class={controlClass(filters.trait === "all")}
+                            aria-pressed={filters.trait === "all"}
+                            aria-controls="character-grid"
+                        >
+                            Todas
+                        </button>
+                        {traitOptions.map(({ value, label }) => (
+                            <button
+                                type="button"
+                                data-filter-trait={value}
+                                class={controlClass(filters.trait === value)}
+                                aria-pressed={filters.trait === value}
+                                aria-controls="character-grid"
+                                aria-label={`Filtrar por ${traitName}: ${label}`}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            )
+        }
+        {
+            rarityOptions.length > 1 && (
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span class="text-label w-16 shrink-0">Rareza</span>
+                    <div
+                        class="ui-segmented"
+                        data-arrow-nav
+                        role="group"
+                        aria-label="Filtrar por rareza"
+                    >
+                        <button
+                            type="button"
+                            data-filter-rarity="all"
+                            class={controlClass(filters.rarity === "all")}
+                            aria-pressed={filters.rarity === "all"}
+                            aria-controls="character-grid"
+                        >
+                            Todas
+                        </button>
+                        {rarityOptions.map((rarity) => (
+                            <button
+                                type="button"
+                                data-filter-rarity={rarity}
+                                class={controlClass(filters.rarity === rarity)}
+                                aria-pressed={filters.rarity === rarity}
+                                aria-controls="character-grid"
+                                aria-label={`Filtrar por rareza: ${rarity} estrellas`}
+                            >
+                                {rarity}★
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            )
+        }
+    </div>
 </div>
 
 <script>

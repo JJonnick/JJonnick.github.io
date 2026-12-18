@@ -8,6 +8,15 @@ export interface ListableCharacter {
     name?: string | null | undefined;
     element?: string | null | undefined;
     rarity?: number | string | null | undefined;
+    /** What sets characters apart besides element: weapon type (Genshin) or path (HSR). */
+    trait?: string | null | undefined;
+}
+
+export interface TraitOption {
+    /** Normalised value, as used in the URL. */
+    value: string;
+    /** Label as the game writes it. */
+    label: string;
 }
 
 export interface CharacterListOptions {
@@ -16,6 +25,8 @@ export interface CharacterListOptions {
     pageSize: number;
     /** Preferred order for element filter options; unknown elements are appended. */
     elementOrder?: readonly string[];
+    /** Preferred order (as labels) for trait filter options; unknown traits are appended. */
+    traitOrder?: readonly string[];
 }
 
 export interface CharacterListFilters {
@@ -23,10 +34,13 @@ export interface CharacterListFilters {
     element: string;
     /** Active rarity, or `"all"`. Always one of `rarityOptions` or `"all"`. */
     rarity: string;
+    /** Active trait, or `"all"`. Always one of `traitOptions` values or `"all"`. */
+    trait: string;
     /** Name search as typed in the URL (`?q=`), trimmed; empty when inactive. */
     query: string;
     elementOptions: string[];
     rarityOptions: string[];
+    traitOptions: TraitOption[];
 }
 
 export interface PageLink {
@@ -62,6 +76,10 @@ export function normalizeElement(element: string | null | undefined): string {
     return element?.trim().toLowerCase() ?? "";
 }
 
+export function normalizeTrait(trait: string | null | undefined): string {
+    return trait?.trim().toLowerCase() ?? "";
+}
+
 function normalizeRarity(rarity: number | string | null | undefined): string {
     const value = String(rarity ?? "").trim();
     return value === "0" ? "" : value;
@@ -75,6 +93,23 @@ function collectElementOptions(
     const ordered = elementOrder.filter((element) => present.has(element));
     const unknown = [...present].filter((element) => !elementOrder.includes(element));
     return [...ordered, ...unknown];
+}
+
+function collectTraitOptions(
+    items: ListableCharacter[],
+    traitOrder: readonly string[] = [],
+): TraitOption[] {
+    const present = new Map<string, string>();
+    for (const item of items) {
+        const value = normalizeTrait(item.trait);
+        if (value && !present.has(value)) present.set(value, item.trait?.trim() ?? value);
+    }
+    const ordered = traitOrder.map(normalizeTrait).filter((value) => present.has(value));
+    const unknown = [...present.keys()].filter((value) => !ordered.includes(value)).sort();
+    return [...ordered, ...unknown].map((value) => ({
+        value,
+        label: present.get(value) ?? value,
+    }));
 }
 
 function collectRarityOptions(items: ListableCharacter[]): string[] {
@@ -95,10 +130,12 @@ function readFilters(
     search: string,
     elementOptions: string[],
     rarityOptions: string[],
-): Pick<CharacterListFilters, "element" | "rarity" | "query"> {
+    traitOptions: string[],
+): Pick<CharacterListFilters, "element" | "rarity" | "trait" | "query"> {
     const { q, ...rest } = createLoader({
         element: parseAsStringLiteral([ALL, ...elementOptions]).withDefault(ALL),
         rarity: parseAsStringLiteral([ALL, ...rarityOptions]).withDefault(ALL),
+        trait: parseAsStringLiteral([ALL, ...traitOptions]).withDefault(ALL),
         q: parseAsString.withDefault(""),
     })(search);
     return { ...rest, query: q.trim() };
@@ -153,17 +190,24 @@ function getVisiblePageNumbers(currentPage: number, lastPage: number): number[] 
 export function getCharacterListView<T extends ListableCharacter>(
     items: T[],
     url: URL,
-    { basePath, pageSize, elementOrder }: CharacterListOptions,
+    { basePath, pageSize, elementOrder, traitOrder }: CharacterListOptions,
 ): CharacterListView<T> {
     const elementOptions = collectElementOptions(items, elementOrder);
     const rarityOptions = collectRarityOptions(items);
-    const { element, rarity, query } = readFilters(url.search, elementOptions, rarityOptions);
+    const traitOptions = collectTraitOptions(items, traitOrder);
+    const { element, rarity, trait, query } = readFilters(
+        url.search,
+        elementOptions,
+        rarityOptions,
+        traitOptions.map(({ value }) => value),
+    );
     const needle = normalizeSearch(query);
 
     const filteredItems = items.filter(
         (item) =>
             (element === ALL || normalizeElement(item.element) === element) &&
             (rarity === ALL || normalizeRarity(item.rarity) === rarity) &&
+            (trait === ALL || normalizeTrait(item.trait) === trait) &&
             (needle === "" || normalizeSearch(item.name).includes(needle)),
     );
 
@@ -180,7 +224,7 @@ export function getCharacterListView<T extends ListableCharacter>(
 
     return {
         items: filteredItems.slice(pageStart, pageStart + safePageSize),
-        filters: { element, rarity, query, elementOptions, rarityOptions },
+        filters: { element, rarity, trait, query, elementOptions, rarityOptions, traitOptions },
         pagination: {
             isHidden: isEmpty || totalPages <= 1,
             currentPage,
@@ -214,12 +258,14 @@ export function getCharacterListView<T extends ListableCharacter>(
 export function getFilteredListUrl(
     url: URL,
     basePath: string,
-    filters: Pick<CharacterListFilters, "element" | "rarity"> & { query?: string },
+    filters: Pick<CharacterListFilters, "element" | "rarity"> & { trait?: string; query?: string },
 ): string {
     const params = new URLSearchParams(url.search);
-    for (const key of ["element", "rarity"] as const) {
-        if (filters[key] === ALL) params.delete(key);
-        else params.set(key, filters[key]);
+    for (const key of ["element", "rarity", "trait"] as const) {
+        const value = filters[key];
+        if (value === undefined) continue;
+        if (value === ALL) params.delete(key);
+        else params.set(key, value);
     }
     if (filters.query !== undefined) {
         if (filters.query.trim() === "") params.delete("q");

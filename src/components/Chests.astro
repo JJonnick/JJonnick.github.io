@@ -1,5 +1,5 @@
 ---
-import Chest from "./Chest.astro";
+import CountRow from "./CountRow.astro";
 import commonChestImg from "@assets/chests/common.webp";
 import exquisiteChestImg from "@assets/chests/exquisite.webp";
 import preciousChestImg from "@assets/chests/precious.webp";
@@ -17,26 +17,26 @@ interface Props {
 const { common, exquisite, precious, luxurious, remarkable } = Astro.props;
 ---
 
-<div class="surface-panel grid divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 dark:divide-white/8">
-    <Chest quantity={common} image={commonChestImg} label="Cofre común" />
-    <Chest
+<ul>
+    <CountRow quantity={common} image={commonChestImg} label="Cofre común" />
+    <CountRow
         quantity={exquisite}
         image={exquisiteChestImg}
         label="Cofre exquisito"
     />
-    <Chest
+    <CountRow
         quantity={precious}
         image={preciousChestImg}
         label="Cofre precioso"
     />
-    <Chest
+    <CountRow
         quantity={luxurious}
         image={luxuriousChestImg}
         label="Cofre lujoso"
     />
-    <Chest
+    <CountRow
         quantity={remarkable}
         image={remarkableChestImg}
         label="Cofre extraordinario"
     />
-</div>
+</ul>
