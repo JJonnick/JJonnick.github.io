@@ -3,7 +3,6 @@ import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
 import Header from "@/components/Header.astro";
 import ShortcutsHelp from "@/components/ShortcutsHelp.astro";
-import Sidebar from "@/components/Sidebar.astro";
 import { getGameForPath } from "@/games";
 import "@/styles/global.css";
 interface Props {
@@ -38,13 +37,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 		<ClientRouter />
 		<script is:inline data-astro-rerun="true">
 			(function () {
-				// Sidebar width must be known before first paint; the toggle logic lives in sidebar.ts.
-				try {
-					if (localStorage.getItem("sidebar") === "collapsed") {
-						document.documentElement.dataset.sidebar = "collapsed";
-					}
-				} catch (_) {}
-
 				try {
 					var theme = localStorage.getItem("theme");
 					var isDark = false;
@@ -96,12 +88,9 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 			Saltar al contenido
 		</a>
 		<Header />
-		<div class="app-shell">
-			<Sidebar />
-			<main id="main-content" tabindex="-1" class="min-w-0 focus:outline-none" transition:name="page">
-				<slot />
-			</main>
-		</div>
+		<main id="main-content" tabindex="-1" class="min-w-0 focus:outline-none" transition:name="page">
+			<slot />
+		</main>
 		<ShortcutsHelp />
 		<style is:global>
 			:root {
