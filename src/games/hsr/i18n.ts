@@ -47,6 +47,7 @@ export const HSR_PATH_LABELS: Record<number, string> = {
     6: "Preservación",
     7: "Abundancia",
     8: "Reminiscencia",
+    9: "Exultación",
 };
 
 /** Path as shown to users, or undefined when the dataset has none. */
