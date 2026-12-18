@@ -67,6 +67,7 @@ test("keeps memosprite data with fallbacks", () => {
 
 test("labels paths from numbers or text, and leaves a missing one empty", () => {
     assert.equal(toPathLabel(5), "Nihilidad");
+    assert.equal(toPathLabel(9), "Exultación");
     assert.equal(toPathLabel(99), "Vía 99");
     assert.equal(toPathLabel(" Armonía "), "Armonía");
     assert.equal(toPathLabel(undefined), undefined);
