@@ -4,7 +4,8 @@ import Layout from "@/layouts/Layout.astro";
 import Chests from "@/components/Chests.astro";
 import Oculis from "@/components/Oculis.astro";
 import { loadDataset } from "@/services/dataset-loader";
-import KpiStrip, { type Kpi } from "@/components/KpiStrip.astro";
+import CounterNumber from "@/components/CounterNumber.astro";
+import { genshin, hsr } from "@/games";
 import StatsList, { type StatRow } from "@/components/StatsList.astro";
 import { toSafeNumber } from "@/utils/numbers";
 
@@ -32,12 +33,12 @@ const oculis = {
     luno: toSafeNumber(stats?.lunoculi),
 };
 
-const kpis: Kpi[] = [
-    { label: "Nivel", value: level },
-    { label: "Días activos", value: toSafeNumber(stats.days_active) },
-    { label: "Logros", value: toSafeNumber(stats.achievements) },
-    { label: "Abismo", value: stats.spiral_abyss || "-" },
-];
+const daysActive = toSafeNumber(stats.days_active);
+const achievements = toSafeNumber(stats.achievements);
+const abyss = stats.spiral_abyss && stats.spiral_abyss !== "-" ? stats.spiral_abyss : undefined;
+const progressSummary = `${daysActive} días activos y ${achievements} logros.${
+    abyss ? ` Abismo: ${abyss}.` : ""
+}`;
 
 const summaryRows: StatRow[] = [
     { value: toSafeNumber(stats.characters), label: "Personajes" },
@@ -48,23 +49,45 @@ const summaryRows: StatRow[] = [
 
 <Layout title="Estadísticas de Genshin Impact">
     <Content>
-        <h1 class="text-heading-page wrap-break-word">
-            {nickname}, este es tu progreso
-        </h1>
-        <KpiStrip items={kpis} class="mt-5" />
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end">
+            <section class="min-w-0 space-y-4">
+                <h1 class="text-heading-page wrap-break-word">
+                    {nickname}, este es tu progreso
+                </h1>
+                <p class="flex items-baseline gap-4">
+                    <CounterNumber
+                        value={level}
+                        class="font-display text-8xl leading-none font-extrabold text-sky-800 tabular-nums dark:text-sky-300"
+                    />
+                    <span class="text-label">nivel de aventura</span>
+                </p>
+                <p class="text-muted-body max-w-[52ch]">{progressSummary}</p>
+                <div class="flex flex-wrap gap-2">
+                    <a
+                        href={genshin.charactersPath}
+                        class="ui-control ui-control-primary"
+                    >
+                        Ver personajes
+                    </a>
+                    <a href={hsr.homePath} class="ui-control ui-control-outline">
+                        Ir a {hsr.label}
+                    </a>
+                </div>
+            </section>
 
-        <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,19rem)_1fr]">
-            <StatsList rows={summaryRows} class="self-start" />
+            <StatsList rows={summaryRows} />
+        </div>
 
-            <section class="space-y-3">
+        <div class="mt-14 grid gap-x-14 gap-y-10 md:grid-cols-2">
+            <section>
                 <h2 class="text-heading-section">Cofres</h2>
                 <Chests {...chests} />
             </section>
-        </div>
 
-        <section class="mt-8 space-y-3">
-            <h2 class="text-heading-section">Oculus</h2>
-            <Oculis {...oculis} />
-        </section>
+            <section>
+                <h2 class="text-heading-section">Oculus</h2>
+                <Oculis {...oculis} />
+            </section>
+        </div>
     </Content>
 </Layout>

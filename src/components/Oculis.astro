@@ -1,5 +1,5 @@
 ---
-import Oculi from "./Oculi.astro";
+import CountRow from "./CountRow.astro";
 import anemoculiImg from "@assets/oculis/anemoculus.webp";
 import geoculiImg from "@assets/oculis/geoculus.webp";
 import electroculiImg from "@assets/oculis/electroculus.webp";
@@ -21,12 +21,12 @@ interface Props {
 const { anemo, dendro, electro, geo, hydro, pyro, luno } = Astro.props;
 ---
 
-<div class="surface-panel grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7">
-    <Oculi quantity={anemo} image={anemoculiImg} label="Anemoculus" />
-    <Oculi quantity={geo} image={geoculiImg} label="Geoculus" />
-    <Oculi quantity={electro} image={electroculiImg} label="Electroculus" />
-    <Oculi quantity={dendro} image={dendroculiImg} label="Dendroculus" />
-    <Oculi quantity={hydro} image={hydroculiImg} label="Hydroculus" />
-    <Oculi quantity={pyro} image={pyroculiImg} label="Pyroculus" />
-    <Oculi quantity={luno} image={lunoculiImg} label="Lunoculus" />
-</div>
+<ul>
+    <CountRow quantity={anemo} image={anemoculiImg} label="Anemoculus" />
+    <CountRow quantity={geo} image={geoculiImg} label="Geoculus" />
+    <CountRow quantity={electro} image={electroculiImg} label="Electroculus" />
+    <CountRow quantity={dendro} image={dendroculiImg} label="Dendroculus" />
+    <CountRow quantity={hydro} image={hydroculiImg} label="Hydroculus" />
+    <CountRow quantity={pyro} image={pyroculiImg} label="Pyroculus" />
+    <CountRow quantity={luno} image={lunoculiImg} label="Lunoculus" />
+</ul>

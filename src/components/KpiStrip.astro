@@ -15,14 +15,19 @@ interface Props {
 const { items, class: className = "" } = Astro.props;
 ---
 
-<dl class:list={["grid grid-cols-2 gap-4 lg:grid-cols-4", className]}>
+<dl
+    class:list={[
+        "grid grid-cols-2 gap-x-6 gap-y-5 border-t-2 border-slate-900 pt-4 lg:grid-cols-4 dark:border-slate-100",
+        className,
+    ]}
+>
     {
         items.map((item) => (
-            <div class="surface-panel p-4">
+            <div>
                 <dt class="text-label">
                     {item.label}
                 </dt>
-                <dd class="mt-1 text-3xl font-extrabold text-slate-900 tabular-nums dark:text-slate-50">
+                <dd class="font-display mt-0.5 text-3xl font-bold text-slate-900 tabular-nums dark:text-slate-50">
                     {
                         typeof item.value === "number" ? (
                             <CounterNumber value={item.value} />
