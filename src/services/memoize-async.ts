@@ -12,7 +12,8 @@ export function memoizeAsync<T>(
 ): (key: string) => Promise<T> {
     const slot = Symbol.for(`memoize-async:${name}`);
     const store = globalThis as unknown as Record<symbol, Map<string, Promise<T>> | undefined>;
-    const cache = (store[slot] ??= new Map<string, Promise<T>>());
+    const cache = store[slot] ?? new Map<string, Promise<T>>();
+    store[slot] = cache;
     return (key) => {
         let hit = cache.get(key);
         if (!hit) {
