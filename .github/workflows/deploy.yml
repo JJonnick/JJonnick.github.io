@@ -35,8 +35,23 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Restore Astro asset cache
+        id: astro-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: node_modules/.astro
+          key: astro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'public/data/**') }}
+          restore-keys: astro-${{ runner.os }}-
+
       - name: Build Astro site
         run: pnpm build
+
+      - name: Save Astro asset cache
+        if: steps.astro-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: node_modules/.astro
+          key: astro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'public/data/**') }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

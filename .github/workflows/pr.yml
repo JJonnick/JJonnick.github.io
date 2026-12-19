@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: pr-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -53,8 +57,19 @@ jobs:
           node-version: 24
           cache: pnpm
 
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Seeded by the deploy workflow on main; PRs only read it.
+      - name: Restore Astro asset cache
+        uses: actions/cache/restore@v6
+        with:
+          path: node_modules/.astro
+          key: astro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'public/data/**') }}
+          restore-keys: astro-${{ runner.os }}-
+
       - name: Build
-        run: pnpm install --frozen-lockfile && pnpm build
+        run: pnpm build
 
       - name: Lighthouse budgets
         run: pnpm dlx @lhci/cli@0.15.x autorun
