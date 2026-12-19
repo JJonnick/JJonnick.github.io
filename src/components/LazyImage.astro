@@ -1,5 +1,6 @@
 ---
 import { getImage } from "astro:assets";
+import { memoizeAsync } from "@/services/memoize-async";
 
 interface Props {
     src: string;
@@ -29,10 +30,11 @@ const {
 // Remote icons are downloaded and re-encoded at build time, so visitors only request this site.
 // They keep their full source resolution, so no screen gets less detail than the original.
 // Local files (the fallback icon) are served as they are.
-async function toLocalSrc(url: string) {
+// Memoized per URL: every paginated list page renders the same icons, so later pages reuse the first lookup.
+const toLocalSrc = memoizeAsync("lazy-image-src", async (url: string) => {
     if (!/^https?:/.test(url)) return url;
     return (await getImage({ src: url, inferSize: true, format: "avif", quality: 80 })).src;
-}
+});
 
 const localSrc = await toLocalSrc(src).catch((error) => {
     if (!fallbackSrc) throw error;
