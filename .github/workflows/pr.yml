@@ -14,6 +14,8 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    # Time budget: the p95 target for a PR result is 2 minutes. A job past it is a regression to fix, not to retry.
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v7
 
@@ -44,6 +46,7 @@ jobs:
 
   lighthouse:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v7
 
