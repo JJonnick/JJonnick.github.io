@@ -1,7 +1,7 @@
 [
   {
     "id": 8008,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/f5cfffb3abbaa78dac1d0f9a398226ba.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/4b74eba2dbc9182276c6eddc2d4cea4c.png",
     "name": "Trailblazer",
     "rarity": 5,
     "element": "ice",
@@ -10,20 +10,20 @@
     "path": 8,
     "equip": {
       "id": 24005,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/4e82be4e5e0ef40225bff7c049c716ff.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/3a4e80efd3f94f0c2a5a5cf19666a20d.png",
       "level": 80,
       "name": "Memory's Curtain Never Falls",
       "rank": 5,
       "rarity": 5
     },
     "memosprite": {
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/0186dea1fde4815bfeac63d4e87182f0.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/5a4ca27fc8a164a320a53ea8f51527cf.png",
       "name": "Mem"
     }
   },
   {
     "id": 1512,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/2b8497b39c8e5f0e5a8ee56b30edfd81.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/2d13861c3cb9eb35d16fa3f0e5bb393c.png",
     "name": "Robin • Summeretto",
     "rarity": 5,
     "element": "wind",
@@ -32,20 +32,20 @@
     "path": 8,
     "equip": {
       "id": 23063,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/8ae41e7a2e0ed025a4f162c8da96c584.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/750bc27c14ddd0a43b1db985ec9ad8d8.png",
       "level": 80,
       "name": "Rise and Sing",
       "rank": 1,
       "rarity": 5
     },
     "memosprite": {
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/c91e6acb0b44bed7a9407271022065b3.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/09ac07ff7397043e807af4528b3757ab.png",
       "name": "Summer Songbirds"
     }
   },
   {
     "id": 1510,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/45fe4333169df99705ab6cd332d7e174.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1f89f4e1142ae4aa1c3c5c3ba2101fe1.png",
     "name": "Himeko • Nova",
     "rarity": 5,
     "element": "fire",
@@ -54,7 +54,7 @@
     "path": 3,
     "equip": {
       "id": 23060,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/1b8dab1346bcc5e0882b27666f8bc79e.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/3d49977d76062fee82f35855ed4446c1.png",
       "level": 80,
       "name": "A Star That Lights the Night",
       "rank": 5,
@@ -64,7 +64,7 @@
   },
   {
     "id": 1506,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/7382a178049ca251557d5f7472f74022.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/6e8069c983014e8d26e7edaaa809afff.png",
     "name": "Silver Wolf LV.999",
     "rarity": 5,
     "element": "imaginary",
@@ -73,7 +73,7 @@
     "path": 9,
     "equip": {
       "id": 23057,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/4fcda005a458a2f69712f2567caf09c5.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/0aee6b060452ff96a8f0797732da47ea.png",
       "level": 80,
       "name": "Welcome to the Cosmic City",
       "rank": 5,
@@ -83,7 +83,7 @@
   },
   {
     "id": 1503,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/e4f4f43ce84bb003020fc10617ac0ad7.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/99760a7f414bbe5c9597e32003af0bd0.png",
     "name": "Pearl",
     "rarity": 5,
     "element": "ice",
@@ -92,7 +92,7 @@
     "path": 9,
     "equip": {
       "id": 23055,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/f8820144215168808451fae544970677.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/497a3de9cf2d595e0011846e01167073.png",
       "level": 80,
       "name": "Colors for Tomorrow",
       "rank": 2,
@@ -102,7 +102,7 @@
   },
   {
     "id": 1502,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/ce359035d4cdd393cf993f04b4941a5d.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/95a1d5c9e3e2ca63c5c1b8aa13ee6cd9.png",
     "name": "Yao Guang",
     "rarity": 5,
     "element": "physical",
@@ -111,7 +111,7 @@
     "path": 9,
     "equip": {
       "id": 23054,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/d06ca71a67581722526d0218c6305cc3.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/03f9fb78ce26335823a6136c5023b3f3.png",
       "level": 80,
       "name": "When She Decided to See",
       "rank": 3,
@@ -130,7 +130,7 @@
     "path": 9,
     "equip": {
       "id": 23053,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/9cbd87ffdb80ca2426a27abd912d6e9f.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/ad967866a704e898808d8b0b5f574d61.png",
       "level": 80,
       "name": "Dazzled by a Flowery World",
       "rank": 3,
@@ -140,7 +140,7 @@
   },
   {
     "id": 1413,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/ed43753eeb5dab4c198e48e693623d4b.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/7156917343387194ba2e7fb1d1ded4c1.png",
     "name": "Evernight",
     "rarity": 5,
     "element": "ice",
@@ -149,20 +149,20 @@
     "path": 8,
     "equip": {
       "id": 23049,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/65da5d2d2b571b1c9690bcc383638a5c.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/ea4a2a8142831d0e4537cb51a2e68f80.png",
       "level": 80,
       "name": "To Evernight's Stars",
       "rank": 5,
       "rarity": 5
     },
     "memosprite": {
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/838a4cb03b4416a252ffec6a32861e20.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/5624d0aac092787e1419a4552d460e80.png",
       "name": "Evey"
     }
   },
   {
     "id": 1410,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/9ab391bfb1b971f5fc21ec279f69f776.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/07260c2adae76b512f5f3125a92c1b91.png",
     "name": "Hysilens",
     "rarity": 5,
     "element": "physical",
@@ -171,7 +171,7 @@
     "path": 5,
     "equip": {
       "id": 23047,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/1e89ef467c0c0b1b5e65c14e9484d43e.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/5101cf9b8673073073bf1a6bb3eeabef.png",
       "level": 80,
       "name": "Why Does the Ocean Sing",
       "rank": 5,
@@ -190,14 +190,14 @@
     "path": 8,
     "equip": {
       "id": 23042,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/842029ecc5789f7cb4225593d5c72194.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/a0393f81a49023584a7b76d0b1785e91.png",
       "level": 80,
       "name": "Long May Rainbows Adorn the Sky",
       "rank": 5,
       "rarity": 5
     },
     "memosprite": {
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/9093a0553c2dfc0c78a1c61bbe86e13e.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/0b354e001b431f1277f0d4cacfc809ee.png",
       "name": "Little Ica"
     }
   },
@@ -212,20 +212,20 @@
     "path": 8,
     "equip": {
       "id": 23040,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/1bfe56d6738d0394a91558c3af44d80e.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/727285b13caba62878c8613ad9307413.png",
       "level": 80,
       "name": "Make Farewells More Beautiful",
       "rank": 5,
       "rarity": 5
     },
     "memosprite": {
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/c11bf70edd9eef1be0a808fdfecce3e1.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/ddc40c1e135acb03d1ec58a7fb6235ca.png",
       "name": "Netherwing: Pollux"
     }
   },
   {
     "id": 1406,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/cae9e8f5f45473fd4a5bd9bba4c2e404.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/6d4d3b21cd36e98b3a7a435720a7d0b1.png",
     "name": "Cipher",
     "rarity": 5,
     "element": "quantum",
@@ -234,7 +234,7 @@
     "path": 5,
     "equip": {
       "id": 23043,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/2ab2cb66792ddc62bc996d0473659b6d.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/ccd8d8586c1f2dbf4671e0596aff0c69.png",
       "level": 80,
       "name": "Lies Dance on the Breeze",
       "rank": 5,
@@ -244,7 +244,7 @@
   },
   {
     "id": 1321,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/9b4c59908d979f21d441200b6066a72b.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/2afd032bef4a294d959655682a1f609e.png",
     "name": "The Dahlia",
     "rarity": 5,
     "element": "fire",
@@ -253,7 +253,7 @@
     "path": 5,
     "equip": {
       "id": 23050,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/015658ae81a12929b44dca9071fbb721.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/0c70180ff1952c8c27fb89ad46a9b3ca.png",
       "level": 80,
       "name": "Never Forget Her Flame",
       "rank": 3,
@@ -263,7 +263,7 @@
   },
   {
     "id": 1309,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/0db77e62103431744bbf838d1f16fde9.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/83d9d7829edd9ac036d8b4ae0552d417.png",
     "name": "Robin",
     "rarity": 5,
     "element": "physical",
@@ -272,7 +272,7 @@
     "path": 4,
     "equip": {
       "id": 23026,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/b26713184941c01541459f1dc21fbb9e.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/04cc8c4dae8efd675c3e485fe233202d.png",
       "level": 80,
       "name": "Flowing Nightglow",
       "rank": 5,
@@ -282,7 +282,7 @@
   },
   {
     "id": 1308,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/c071bbe4c455985e206fa702b6a56723.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/8131c33114e76319d268310cda128620.png",
     "name": "Acheron",
     "rarity": 5,
     "element": "lightning",
@@ -291,7 +291,7 @@
     "path": 5,
     "equip": {
       "id": 23024,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/d8174bc61c339e3283d6d313144cc2cf.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/c42b4dbe74a1aa6df9ac32bc4d811889.png",
       "level": 80,
       "name": "Along the Passing Shore",
       "rank": 5,
@@ -301,7 +301,7 @@
   },
   {
     "id": 1307,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/85f9d32a1fa7ecd21c4e995f094bac0d.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/4782a652b55162f294d863681858400c.png",
     "name": "Black Swan",
     "rarity": 5,
     "element": "wind",
@@ -310,7 +310,7 @@
     "path": 5,
     "equip": {
       "id": 23022,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/f8144ee736259d67dff19b4e2422dfb9.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/3ccd16d0cd268ccedca9ba54259ca318.png",
       "level": 80,
       "name": "Reforged Remembrance",
       "rank": 5,
@@ -320,7 +320,7 @@
   },
   {
     "id": 1306,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/2ea8895c72a13a9c9869316f39adb82a.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/4db53032abce41b9c0e7e9057da42bc1.png",
     "name": "Sparkle",
     "rarity": 5,
     "element": "quantum",
@@ -329,7 +329,7 @@
     "path": 4,
     "equip": {
       "id": 23021,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/aa6866eba365e17446ab2f2b4eccb533.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/ee602d213beaa6b08326535c9084e7a4.png",
       "level": 80,
       "name": "Earthly Escapade",
       "rank": 2,
@@ -348,7 +348,7 @@
     "path": 4,
     "equip": {
       "id": 23019,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/a1ea98419414e9631349a2997d71cb86.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/3705d7fdf504439afe49bc024f14c2fe.png",
       "level": 80,
       "name": "Past Self in Mirror",
       "rank": 5,
@@ -358,7 +358,7 @@
   },
   {
     "id": 1222,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/646d644dc226152a87aee24eb3b7fc17.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/fcefcf6cb54fb4cbd7cc4fc07270dcbd.png",
     "name": "Lingsha",
     "rarity": 5,
     "element": "fire",
@@ -367,7 +367,7 @@
     "path": 7,
     "equip": {
       "id": 23032,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/e1ca0122621b1f2be68494d7416b1db6.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1d9c086ffc398a537890ad492d8cea0f.png",
       "level": 80,
       "name": "Scent Alone Stays True",
       "rank": 5,
@@ -377,7 +377,7 @@
   },
   {
     "id": 1220,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/f73ec118aecbcb5b58462ead072e68b7.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/4eb4134bc08fcac31f81e35855e96475.png",
     "name": "Feixiao",
     "rarity": 5,
     "element": "wind",
@@ -386,7 +386,7 @@
     "path": 2,
     "equip": {
       "id": 23031,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/198a9e87f86df26f9b316415283870b6.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/bab31a107d43cad4e8a6b2cc151815da.png",
       "level": 80,
       "name": "I Venture Forth to Hunt",
       "rank": 3,
@@ -396,7 +396,7 @@
   },
   {
     "id": 1217,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/1c8a30abb7eb57db444267f6ad67f8ae.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/41b1b22f71a24823da648ca440ec24e4.png",
     "name": "Huohuo",
     "rarity": 5,
     "element": "wind",
@@ -405,7 +405,7 @@
     "path": 7,
     "equip": {
       "id": 23017,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/48ae83f36358f164ed55ad0e94e0d080.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/97fa182f578edcba861064f8a3f249b2.png",
       "level": 80,
       "name": "Night of Fright",
       "rank": 5,
@@ -415,7 +415,7 @@
   },
   {
     "id": 1212,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/d97e43268e8f78589c7f58ba0a51f01d.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/2d2136b191c57e4e96662a1bf05fed84.png",
     "name": "Jingliu",
     "rarity": 5,
     "element": "ice",
@@ -424,7 +424,7 @@
     "path": 1,
     "equip": {
       "id": 23014,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/0cce2004d2ca33eb605765a6a73068cc.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/0ede10c91c8d6b8623a348780ab4c6e1.png",
       "level": 80,
       "name": "I Shall Be My Own Sword",
       "rank": 3,
@@ -434,7 +434,7 @@
   },
   {
     "id": 1211,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/a6babab52b38b7a46a89c4e29fe2b800.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/5a49844ece3c012b99fe5f279022a613.png",
     "name": "Bailu",
     "rarity": 5,
     "element": "lightning",
@@ -443,7 +443,7 @@
     "path": 7,
     "equip": {
       "id": 23013,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/cb52fff89bdbe54b9b20d421073243aa.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/e1ebb205e31e69c881e38a5885f82836.png",
       "level": 80,
       "name": "Time Waits for No One",
       "rank": 5,
@@ -453,7 +453,7 @@
   },
   {
     "id": 1102,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/d70475613d6bebecc495518b5a9a37fd.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/fec0331a88218108f49f5a1410b47c3f.png",
     "name": "Seele",
     "rarity": 5,
     "element": "quantum",
@@ -462,7 +462,7 @@
     "path": 2,
     "equip": {
       "id": 23001,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/ae71f2ccab4190b79d6fb8eb3fcc70c3.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1e2af87d29168a423e80d3dc0e45de48.png",
       "level": 80,
       "name": "In the Night",
       "rank": 5,
@@ -472,7 +472,7 @@
   },
   {
     "id": 1014,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/b5490082dd82024dc2194a8982f5e8e9.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/2f6a7fbbac1cc1d8d6c538068cf3d0c4.png",
     "name": "Saber",
     "rarity": 5,
     "element": "wind",
@@ -481,7 +481,7 @@
     "path": 1,
     "equip": {
       "id": 23045,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/b18a1bdea9a3f61ca5c7c5939f3cffe5.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/e8030710053af132b47c21663a6a4164.png",
       "level": 80,
       "name": "A Thankless Coronation",
       "rank": 5,
@@ -491,7 +491,7 @@
   },
   {
     "id": 1006,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/1a61dcc9634f8d126bf74b8fcf66d9a7.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/54ed6632f3531634fcc2da5d468b3f8d.png",
     "name": "Silver Wolf",
     "rarity": 5,
     "element": "quantum",
@@ -500,7 +500,7 @@
     "path": 5,
     "equip": {
       "id": 23007,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/74fca690cabfa4568c8b9a9712414698.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/90ee562a6fe7075e70e89dcae4073889.png",
       "level": 80,
       "name": "Incessant Rain",
       "rank": 5,
@@ -510,7 +510,7 @@
   },
   {
     "id": 1005,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/eb1a84778a80b5481a1928603302983b.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/cba26ec135c61ba974532a63b692ca3d.png",
     "name": "Kafka",
     "rarity": 5,
     "element": "lightning",
@@ -519,7 +519,7 @@
     "path": 5,
     "equip": {
       "id": 23006,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/667446331e90cd2480365b86da5e0c3f.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/c5a1709e4e2beaac1f20510e09ac1aea.png",
       "level": 80,
       "name": "Patience Is All You Need",
       "rank": 5,
@@ -529,7 +529,7 @@
   },
   {
     "id": 1003,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/bea95abed493363f089484492e1f43ab.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/3d00d0e78a07ebccecfb7789d72a916d.png",
     "name": "Himeko",
     "rarity": 5,
     "element": "fire",
@@ -538,7 +538,7 @@
     "path": 3,
     "equip": {
       "id": 23000,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/173fa58d218584653820ff77caccf21b.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/8a33feb1de963ca0f93d0212505fdeaf.png",
       "level": 80,
       "name": "Night on the Milky Way",
       "rank": 5,
@@ -548,7 +548,7 @@
   },
   {
     "id": 1202,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/aa18ef1f9aa3de9cfd6e2e54ff19a095.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/27351a765a6c034c1149fa48f5b83035.png",
     "name": "Tingyun",
     "rarity": 4,
     "element": "lightning",
@@ -557,7 +557,7 @@
     "path": 4,
     "equip": {
       "id": 21032,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/a2d304383b66d8f21d1d8ef3988ead4f.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/a2dbcdb115cde4d752b61da59607334f.png",
       "level": 80,
       "name": "Carve the Moon, Weave the Clouds",
       "rank": 5,
@@ -567,7 +567,7 @@
   },
   {
     "id": 1106,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/84905d87444d6ff4eb55e03b61817f24.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/096a87b2f5a5f1245655c5699a910696.png",
     "name": "Pela",
     "rarity": 4,
     "element": "ice",
@@ -576,7 +576,7 @@
     "path": 5,
     "equip": {
       "id": 21015,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/d8c13347cdc408a277f9a9e30e795675.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/186e02e6fb38db91f9383bc96659c7fb.png",
       "level": 80,
       "name": "Resolution Shines As Pearls of Sweat",
       "rank": 5,
@@ -586,7 +586,7 @@
   },
   {
     "id": 1105,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/f5ee8fdeb5ff12212ea55296cb185fbf.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/560c93dfbc3c1bc4947d1faa5130524c.png",
     "name": "Natasha",
     "rarity": 4,
     "element": "physical",
@@ -595,7 +595,7 @@
     "path": 7,
     "equip": {
       "id": 21000,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/78376dc42d1103e6425afaa9a2506efc.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/81f04514132844d85b71efbf8b0386ef.png",
       "level": 80,
       "name": "Post-Op Conversation",
       "rank": 5,
@@ -605,7 +605,7 @@
   },
   {
     "id": 1103,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/d703e134b6847325ef60a04deed4c732.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/89f13abada072b0ee76871ff1d70533a.png",
     "name": "Serval",
     "rarity": 4,
     "element": "lightning",
@@ -614,7 +614,7 @@
     "path": 3,
     "equip": {
       "id": 21013,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/b87c21fb1e1965b382cf5cac44193578.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/12e78cdc8b87f35443da16a421aa67af.png",
       "level": 80,
       "name": "Make the World Clamor",
       "rank": 5,
@@ -624,7 +624,7 @@
   },
   {
     "id": 1009,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/7e043e000cc3fc42316552232123d7f8.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/f30f8bacd2b922d897a055edca9fa8df.png",
     "name": "Asta",
     "rarity": 4,
     "element": "fire",
@@ -633,7 +633,7 @@
     "path": 4,
     "equip": {
       "id": 21011,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/4d7d34130284d8af5c16e139a0fdf3cb.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/ccad58d72d347bfa1893474868a35867.png",
       "level": 80,
       "name": "Planetary Rendezvous",
       "rank": 5,
@@ -643,7 +643,7 @@
   },
   {
     "id": 1224,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/2b35293bfad58121d893dd71a2a6c949.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/c44366f156ec5d68f1ea362d4655b91a.png",
     "name": "March 7th",
     "rarity": 4,
     "element": "imaginary",
@@ -652,7 +652,7 @@
     "path": 2,
     "equip": {
       "id": 21010,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/8099cc9a369e2e5da34a6a9c2847d073.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/54e4cf03d03c4e3f33a117c4390fec1b.png",
       "level": 20,
       "name": "Swordplay",
       "rank": 5,
@@ -662,7 +662,7 @@
   },
   {
     "id": 1013,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/911f83e903ff767d7fd03c2c1272c794.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/0f42e2adc6e5bbd4df957c2026777496.png",
     "name": "Herta",
     "rarity": 4,
     "element": "ice",
@@ -671,7 +671,7 @@
     "path": 3,
     "equip": {
       "id": 21006,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/1628642bf6d4e0f924d25fa318554ff6.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/16a2670394fe0a6a2f5f34bd9887a003.png",
       "level": 20,
       "name": "The Birth of the Self",
       "rank": 5,
@@ -681,7 +681,7 @@
   },
   {
     "id": 1002,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/d8e58f3478e9dc270ec1c736b7654936.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/6c9e8bb67ead75ff5bd0dc34d14003c6.png",
     "name": "Dan Heng",
     "rarity": 4,
     "element": "wind",
@@ -692,8 +692,20 @@
     "memosprite": null
   },
   {
+    "id": 1515,
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/cbf0f6b27c4fd919f00244512c1c74f4.png",
+    "name": "Astra Yao",
+    "rarity": 5,
+    "element": "quantum",
+    "level": 1,
+    "rank": 0,
+    "path": 4,
+    "equip": null,
+    "memosprite": null
+  },
+  {
     "id": 1509,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/478d0c98d516a5351ecd77fe47a4f143.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/5c03c53825787d21af22dcd1ad6df945.png",
     "name": "Gilgamesh",
     "rarity": 5,
     "element": "lightning",
@@ -702,7 +714,7 @@
     "path": 1,
     "equip": {
       "id": 23062,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/77ffb88b99b5a879e7542468699e6a80.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/86372caa0ddd24067d435352ca9182c8.png",
       "level": 1,
       "name": "I Am As You Behold",
       "rank": 1,
@@ -712,7 +724,7 @@
   },
   {
     "id": 1508,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/0c3224d494919f77d09f167142eaff49.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/d2c25a079c9ced71610d2e5905da5301.png",
     "name": "Rin Tohsaka",
     "rarity": 5,
     "element": "quantum",
@@ -721,7 +733,7 @@
     "path": 3,
     "equip": {
       "id": 23061,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/3229200b1e9f12130f7e57105d61fbf4.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/d4b2b7395830286269ff6f0b3ca1525b.png",
       "level": 1,
       "name": "Flickering Stars",
       "rank": 1,
@@ -731,7 +743,7 @@
   },
   {
     "id": 1507,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/1724dd482df509e8c57826ab6fda0cbd.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/81fea8f0a2e45b1116c588adfbf4765a.png",
     "name": "Mortenax Blade",
     "rarity": 5,
     "element": "fire",
@@ -743,7 +755,7 @@
   },
   {
     "id": 1414,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/2c9600b365645aa69b58d991fb3e31e4.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/8a6987dbd190450cd2960a0ed1b2bd44.png",
     "name": "Dan Heng • Permansor Terrae",
     "rarity": 5,
     "element": "physical",
@@ -755,7 +767,7 @@
   },
   {
     "id": 1305,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/2dd52809d3158e082b025f512c96201d.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1b124610e5e6d5de488e5fa0e109dc5c.png",
     "name": "Dr. Ratio",
     "rarity": 5,
     "element": "imaginary",
@@ -764,7 +776,7 @@
     "path": 2,
     "equip": {
       "id": 24001,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/5659e8f6a026847412d405c6d6d3da88.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/a783b44b6e192ce7aeb678d2f361cacc.png",
       "level": 20,
       "name": "Cruising in the Stellar Sea",
       "rank": 1,
@@ -774,7 +786,7 @@
   },
   {
     "id": 1221,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/396e1f5f6485f7cb42b515114f214f28.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/04496a7aaf0c8b416ebd6426eb205794.png",
     "name": "Yunli",
     "rarity": 5,
     "element": "physical",
@@ -786,7 +798,7 @@
   },
   {
     "id": 1209,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/019fb57ceba761c3a34f6dabd542b2e5.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/9b79d75e4528975472197a289790f871.png",
     "name": "Yanqing",
     "rarity": 5,
     "element": "ice",
@@ -795,7 +807,7 @@
     "path": 2,
     "equip": {
       "id": 23012,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/449ccaee22afa2ddcf378af8a7b0b044.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/d27676e4efdedf9e2024ab34cf6ceda1.png",
       "level": 20,
       "name": "Sleep Like the Dead",
       "rank": 5,
@@ -805,7 +817,7 @@
   },
   {
     "id": 1208,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/f11f74d25e7c8dcc95d60f91007c2b47.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/5640c25da6f4b18190e08b4eb49b47b0.png",
     "name": "Fu Xuan",
     "rarity": 5,
     "element": "quantum",
@@ -814,7 +826,7 @@
     "path": 6,
     "equip": {
       "id": 24002,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/a74c25bf7e531be273bf6deb4279f66b.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/72451dd1c39cbfac08d45f693c76b2b5.png",
       "level": 20,
       "name": "Texture of Memories",
       "rank": 5,
@@ -824,7 +836,7 @@
   },
   {
     "id": 1205,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/d9c53996cf478a5bbe994b76ac5ed222.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/16a29299cd2dd0b9c5dcd34da50f3a65.png",
     "name": "Blade",
     "rarity": 5,
     "element": "wind",
@@ -836,7 +848,7 @@
   },
   {
     "id": 1107,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/0b0445103936f4f6cc546f280197b9ab.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/c568132d761da13e19084265dd1b0e9a.png",
     "name": "Clara",
     "rarity": 5,
     "element": "physical",
@@ -845,7 +857,7 @@
     "path": 1,
     "equip": {
       "id": 23002,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/9546212cfd8cdb69dd2ccc2f8c98ff93.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/e23c1697a8c50a92e552563ca712078b.png",
       "level": 20,
       "name": "Something Irreplaceable",
       "rank": 5,
@@ -855,7 +867,7 @@
   },
   {
     "id": 1104,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/165c06362a549d8b358d15ca969c2232.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/f355c30e581a9eb957bcf04cd9173a78.png",
     "name": "Gepard",
     "rarity": 5,
     "element": "ice",
@@ -864,7 +876,7 @@
     "path": 6,
     "equip": {
       "id": 23005,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/b8c3ce0b876e7acfa8e1f812a7f53240.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/eee7090eeadaa57032f85c055c25355b.png",
       "level": 20,
       "name": "Moment of Victory",
       "rank": 5,
@@ -874,7 +886,7 @@
   },
   {
     "id": 1101,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/f0f6008da9ec80e4214f0d18a913ef5a.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/e42dcb1dd498300e92095311979249d9.png",
     "name": "Bronya",
     "rarity": 5,
     "element": "wind",
@@ -883,7 +895,7 @@
     "path": 4,
     "equip": {
       "id": 23003,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/fc03addb94d59dd39413c7895f001022.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/f44e5fe581952fb73b4364206c7efd37.png",
       "level": 80,
       "name": "But the Battle Isn't Over",
       "rank": 5,
@@ -893,7 +905,7 @@
   },
   {
     "id": 1015,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/bbccf29264c7f97d1e9af0bc5d92856a.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/d3a5aa39a13aa931889cbbe4a68a0b96.png",
     "name": "Archer",
     "rarity": 5,
     "element": "quantum",
@@ -902,7 +914,7 @@
     "path": 2,
     "equip": {
       "id": 23046,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/fec1e1357ae243d7fa93fcd4ecd2742b.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/0d9bf902ee61b7cea15b9362487d9edf.png",
       "level": 30,
       "name": "The Hell Where Ideals Burn",
       "rank": 1,
@@ -912,7 +924,7 @@
   },
   {
     "id": 1004,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/f6c6166bee0dbb0c1ceb08e8e80c4f79.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/baaf1d88757ec72c4759284976d0800c.png",
     "name": "Welt",
     "rarity": 5,
     "element": "imaginary",
@@ -921,7 +933,7 @@
     "path": 5,
     "equip": {
       "id": 23004,
-      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/8ef39febd954c52a87c54ec944c82d9a.png",
+      "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/156a96786d325963167e41175b2a2e9f.png",
       "level": 20,
       "name": "In the Name of the World",
       "rank": 5,
@@ -931,7 +943,7 @@
   },
   {
     "id": 1312,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/2261a8417390805c71298081e13710c4.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1d62958ad0a35601657561fc63b54817.png",
     "name": "Misha",
     "rarity": 4,
     "element": "ice",
@@ -943,7 +955,7 @@
   },
   {
     "id": 1301,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/b9056e673d5cb77d2ea5a9bd659c37d9.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/3406389541a87677a32c2789d0ceb97e.png",
     "name": "Gallagher",
     "rarity": 4,
     "element": "fire",
@@ -955,7 +967,7 @@
   },
   {
     "id": 1223,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/afb5bd6ca1c467bea7ff8196f2b9a1b5.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/92ce5e564144b9ad53642c85439a27ad.png",
     "name": "Moze",
     "rarity": 4,
     "element": "lightning",
@@ -967,7 +979,7 @@
   },
   {
     "id": 1215,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/ad6046b107fae4fa04f7f24a45d89b99.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/8db654490a876975464b45cc3f157513.png",
     "name": "Hanya",
     "rarity": 4,
     "element": "physical",
@@ -979,7 +991,7 @@
   },
   {
     "id": 1214,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/fbb4031c686dba9af5439c161971ba65.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/d7cf236e115159c84e5530126ac7aa5e.png",
     "name": "Xueyi",
     "rarity": 4,
     "element": "quantum",
@@ -991,7 +1003,7 @@
   },
   {
     "id": 1210,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/2666e6b66694bd6b5e066b3bb5894ded.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/90d44da298a9831573d05a674214ded1.png",
     "name": "Guinaifen",
     "rarity": 4,
     "element": "fire",
@@ -1003,7 +1015,7 @@
   },
   {
     "id": 1207,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/546aebfc360499f178c3be1a8399906f.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/1df4c08778f71cd88445344f8c9047ac.png",
     "name": "Yukong",
     "rarity": 4,
     "element": "imaginary",
@@ -1015,7 +1027,7 @@
   },
   {
     "id": 1206,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/0544a8740e3a4c8d41020b61d2169dec.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/c8f325a4525c49f023d2b884d809e010.png",
     "name": "Sushang",
     "rarity": 4,
     "element": "physical",
@@ -1027,7 +1039,7 @@
   },
   {
     "id": 1201,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/7ad5b7132372e1524a28e054a1eb1924.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/a80afe5e2672f833f39450715c9780bf.png",
     "name": "Qingque",
     "rarity": 4,
     "element": "quantum",
@@ -1039,7 +1051,7 @@
   },
   {
     "id": 1111,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/ecd84969ffe5cb19ae71a715b1f5618c.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/578efa54cea3f026ff1017c8a9a5f937.png",
     "name": "Luka",
     "rarity": 4,
     "element": "physical",
@@ -1051,7 +1063,7 @@
   },
   {
     "id": 1110,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/2efc0db0be97c359b0b0d23d949766f9.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/02381e5b5009560719353553a5c4d848.png",
     "name": "Lynx",
     "rarity": 4,
     "element": "quantum",
@@ -1063,7 +1075,7 @@
   },
   {
     "id": 1109,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/8dd97aebd3840265e72ec3606f5cf26f.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/13186c15ee77bf3528c2c508063f9285.png",
     "name": "Hook",
     "rarity": 4,
     "element": "fire",
@@ -1075,7 +1087,7 @@
   },
   {
     "id": 1108,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/d882f3ddd6679fe66035379172359c83.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/ec88125872067925347ef7d43812cb83.png",
     "name": "Sampo",
     "rarity": 4,
     "element": "wind",
@@ -1087,7 +1099,7 @@
   },
   {
     "id": 1008,
-    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/0ba8ce660f8e653e02cacb67f3114aea.png",
+    "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_u077te/afc8e2855c0416eec742e7bb3fbf9451.png",
     "name": "Arlan",
     "rarity": 4,
     "element": "lightning",
