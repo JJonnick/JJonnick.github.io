@@ -14,7 +14,7 @@
   "apocalyptic_shadow": {
     "has_data": true,
     "total_stars": 12,
-    "max_floor": "Navigator's Netherveil: Difficulty 4",
+    "max_floor": "Militant Celestial: Difficulty 4",
     "total_battles": 2
   },
   "simulated_universe": {
@@ -25,8 +25,8 @@
   },
   "diary": {
     "month": 12,
-    "current_hcoin": 9181,
-    "current_rails_pass": 24,
+    "current_hcoin": 11546,
+    "current_rails_pass": 29,
     "last_hcoin": 9461,
     "last_rails_pass": 69
   }
