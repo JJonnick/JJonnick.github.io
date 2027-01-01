@@ -24,10 +24,10 @@
     "finish_cnt": 0
   },
   "diary": {
-    "month": 12,
-    "current_hcoin": 11546,
-    "current_rails_pass": 29,
-    "last_hcoin": 9461,
-    "last_rails_pass": 69
+    "month": 1,
+    "current_hcoin": 0,
+    "current_rails_pass": 0,
+    "last_hcoin": 11546,
+    "last_rails_pass": 29
   }
 }
